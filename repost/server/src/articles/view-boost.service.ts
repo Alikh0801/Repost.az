@@ -6,6 +6,7 @@ import {
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { ArticleStatus } from "@prisma/client";
+import { incrementDailyViews } from "../common/increment-daily-views";
 import { PrismaService } from "../prisma/prisma.service";
 
 @Injectable()
@@ -90,6 +91,7 @@ export class ViewBoostService implements OnModuleInit, OnModuleDestroy {
         where: { id: article.id },
         data: { viewCount: { increment: bump } },
       });
+      await incrementDailyViews(this.prisma, bump);
 
       this.logger.debug(`"${article.slug}" xəbərə +${bump} oxunuş əlavə olundu`);
     } catch (error) {

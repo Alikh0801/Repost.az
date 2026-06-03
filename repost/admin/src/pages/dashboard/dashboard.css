@@ -77,6 +77,14 @@
   color: rgba(243, 244, 246, 0.72);
 }
 
+.dashboard-stat-card__hint {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: rgba(243, 244, 246, 0.48);
+}
+
 .dashboard-panel {
   padding: 1rem 1.1rem 1.1rem;
   border-radius: 16px;

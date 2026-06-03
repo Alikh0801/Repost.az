@@ -5,6 +5,7 @@ import {
 } from "@nestjs/common";
 import { ArticleStatus, Prisma } from "@prisma/client";
 import slugify from "slugify";
+import { incrementDailyViews } from "../common/increment-daily-views";
 import { normalizeStoredMediaUrl } from "../common/media-url";
 import { TtlCache } from "../common/ttl-cache";
 import { CategoriesService } from "../categories/categories.service";
@@ -197,7 +198,7 @@ export class ArticlesService {
     }
 
     this.viewThrottle.set(throttleKey, now + this.viewThrottleMs);
-    await this.recordDailyView();
+    await incrementDailyViews(this.prisma, 1);
 
     if (this.viewThrottle.size > 8_000) {
       for (const [key, until] of this.viewThrottle) {
@@ -442,14 +443,4 @@ export class ArticlesService {
     return slugify(source, { lower: true, strict: true, locale: "az" });
   }
 
-  private async recordDailyView() {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    await this.prisma.dailyViewStat.upsert({
-      where: { date: today },
-      create: { date: today, views: 1 },
-      update: { views: { increment: 1 } },
-    });
-  }
 }
