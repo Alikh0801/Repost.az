@@ -156,9 +156,6 @@ export function DashboardPage() {
                 {formatCount(stats.todayViews)}
               </strong>
               <span className="dashboard-stat-card__label">Bu gün baxış</span>
-              <span className="dashboard-stat-card__hint">
-                Sayt sayğacına bu gün əlavə olunan (real + sistem)
-              </span>
             </article>
 
             <article className="dashboard-stat-card dashboard-stat-card--wide">
