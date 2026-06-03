@@ -44,7 +44,7 @@ export class ViewBoostService implements OnModuleInit, OnModuleDestroy {
 
   private intervalMs(): number {
     return Number(
-      this.config.get<string>("VIEW_BOOST_INTERVAL_MS", "300000"),
+      this.config.get<string>("VIEW_BOOST_INTERVAL_MS", "180000"),
     );
   }
 
@@ -53,8 +53,8 @@ export class ViewBoostService implements OnModuleInit, OnModuleDestroy {
   }
 
   private goalRange(): { min: number; max: number } {
-    const min = Number(this.config.get<string>("VIEW_BOOST_MIN", "20"));
-    const max = Number(this.config.get<string>("VIEW_BOOST_MAX", "40"));
+    const min = Number(this.config.get<string>("VIEW_BOOST_MIN", "10"));
+    const max = Number(this.config.get<string>("VIEW_BOOST_MAX", "35"));
     return { min: Math.min(min, max), max: Math.max(min, max) };
   }
 

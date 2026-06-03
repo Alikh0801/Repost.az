@@ -32,11 +32,11 @@ services:
       - key: VIEW_BOOST_WINDOW_HOURS
         value: "6"
       - key: VIEW_BOOST_MIN
-        value: "20"
+        value: "10"
       - key: VIEW_BOOST_MAX
-        value: "40"
+        value: "35"
       - key: VIEW_BOOST_INTERVAL_MS
-        value: "300000"
+        value: "180000"
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
