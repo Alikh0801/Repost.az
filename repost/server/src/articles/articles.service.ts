@@ -21,6 +21,10 @@ import {
 } from "./article.mapper";
 import { CreateArticleDto } from "./dto/create-article.dto";
 import { UpdateArticleDto } from "./dto/update-article.dto";
+import {
+  searchArticles,
+  searchArticlesAdmin,
+} from "./article-search";
 
 type PublicListResult = Awaited<ReturnType<ArticlesService["listPublicUncached"]>>;
 type FeaturedList = Awaited<ReturnType<ArticlesService["listFeaturedUncached"]>>;
@@ -216,14 +220,62 @@ export class ArticlesService {
     this.relatedCache.clear();
   }
 
-  async listAdmin() {
-    const articles = await this.prisma.withRetry(() =>
-      this.prisma.article.findMany({
-        orderBy: [{ updatedAt: "desc" }],
-      }),
+  async listAdmin(page = 1, limit = 20) {
+    const take = Math.min(Math.max(limit, 1), 100);
+    const skip = (page - 1) * take;
+
+    const [total, articles] = await this.prisma.withRetry(() =>
+      Promise.all([
+        this.prisma.article.count(),
+        this.prisma.article.findMany({
+          orderBy: [{ updatedAt: "desc" }],
+          skip,
+          take,
+        }),
+      ]),
     );
 
-    return articles.map(toAdminArticle);
+    return {
+      items: articles.map(toAdminArticle),
+      page,
+      limit: take,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / take)),
+    };
+  }
+
+  async searchPublic(q: string, page = 1, limit = 20) {
+    const { articles, total, limit: take } = await searchArticles(this.prisma, {
+      q,
+      page,
+      limit,
+      status: ArticleStatus.published,
+    });
+
+    return {
+      items: articles.map(toArticleListItem),
+      page,
+      limit: take,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / take)),
+      query: q.trim(),
+    };
+  }
+
+  async searchAdmin(q: string, page = 1, limit = 50, status?: ArticleStatus) {
+    const { articles, total, limit: take } = await searchArticlesAdmin(
+      this.prisma,
+      { q, page, limit, status },
+    );
+
+    return {
+      items: articles.map(toAdminArticle),
+      page,
+      limit: take,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / take)),
+      query: q.trim(),
+    };
   }
 
   async getAdmin(id: string) {

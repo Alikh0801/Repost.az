@@ -62,6 +62,21 @@ export const az: AppMessages = {
     emptyCategory: "Bu rubrikada xəbər yoxdur.",
     emptyHome: "Hələ xəbər yoxdur.",
   },
+  search: {
+    pageTitle: "Axtarış",
+    inputLabel: "Axtarış",
+    placeholder: "",
+    submit: "Axtar",
+    minLength: "Axtarış üçün ən azı 2 simvol daxil edin.",
+    searching: "Axtarılır...",
+    resultsCount: "{count} nəticə tapıldı",
+    noResults: "Heç bir xəbər tapılmadı.",
+    seoTitle: "Axtarış: {query} | Repost.az",
+    seoDescription:
+      "Repost.az xəbər portalında axtarış — siyasət, iqtisadiyyat, idman və digər rubrikalar.",
+    navLabel: "Saytda axtarış",
+    navPlaceholder: "",
+  },
   seo: {
     homeTitle: "Repost.az — Azərbaycanın ən çox oxunan xəbər portalı",
     homeDescription:

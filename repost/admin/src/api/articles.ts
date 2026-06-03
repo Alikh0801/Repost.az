@@ -1,8 +1,20 @@
 import type { AdminArticle, ArticleFormPayload } from "../types/article";
 import { apiRequest } from "./client";
 
-export function fetchArticles() {
-  return apiRequest<AdminArticle[]>("/admin/articles");
+export type AdminArticlesPage = {
+  items: AdminArticle[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+};
+
+export function fetchArticles(page = 1, limit = 20) {
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+  });
+  return apiRequest<AdminArticlesPage>(`/admin/articles?${params}`);
 }
 
 export function fetchArticle(id: string) {
@@ -21,6 +33,22 @@ export function updateArticle(id: string, payload: ArticleFormPayload) {
     method: "PATCH",
     body: payload,
   });
+}
+
+export function searchArticles(q: string, page = 1, limit = 20) {
+  const params = new URLSearchParams({
+    q,
+    page: String(page),
+    limit: String(limit),
+  });
+  return apiRequest<{
+    items: AdminArticle[];
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    query: string;
+  }>(`/admin/articles/search?${params}`);
 }
 
 export function deleteArticle(id: string) {

@@ -67,4 +67,18 @@ export type AppMessages = {
     emptyCategory: string;
     emptyHome: string;
   };
+  search: {
+    pageTitle: string;
+    inputLabel: string;
+    placeholder: string;
+    submit: string;
+    minLength: string;
+    searching: string;
+    resultsCount: string;
+    noResults: string;
+    seoTitle: string;
+    seoDescription: string;
+    navLabel: string;
+    navPlaceholder: string;
+  };
 };

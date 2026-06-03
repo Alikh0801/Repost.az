@@ -12,6 +12,7 @@ import { HttpCache, NoStore } from "../common/http-cache.decorator";
 import { ArticlesService } from "./articles.service";
 import { FeaturedArticlesQuery } from "./dto/featured-articles.query";
 import { ListArticlesQuery } from "./dto/list-articles.query";
+import { SearchArticlesQuery } from "./dto/search-articles.query";
 
 @ApiTags("articles")
 @Controller("articles")
@@ -32,6 +33,16 @@ export class ArticlesController {
   @HttpCache(30, 60)
   featured(@Query() query: FeaturedArticlesQuery) {
     return this.articlesService.listFeatured(query.category);
+  }
+
+  @Get("search")
+  @HttpCache(20, 40)
+  search(@Query() query: SearchArticlesQuery) {
+    return this.articlesService.searchPublic(
+      query.q,
+      query.page,
+      query.limit,
+    );
   }
 
   @Get(":slug/related")

@@ -62,6 +62,21 @@ export const ru: AppMessages = {
     emptyCategory: "В этой рубрике пока нет новостей.",
     emptyHome: "Пока нет новостей.",
   },
+  search: {
+    pageTitle: "Поиск",
+    inputLabel: "Поиск",
+    placeholder: "",
+    submit: "Найти",
+    minLength: "Введите не менее 2 символов для поиска.",
+    searching: "Поиск...",
+    resultsCount: "Найдено: {count}",
+    noResults: "Ничего не найдено.",
+    seoTitle: "Поиск: {query} | Repost.az",
+    seoDescription:
+      "Поиск на новостном портале Repost.az — политика, экономика, спорт и другие рубрики.",
+    navLabel: "Поиск по сайту",
+    navPlaceholder: "",
+  },
   seo: {
     homeTitle: "Repost.az — Самый читаемый новостной портал Азербайджана",
     homeDescription:

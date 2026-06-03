@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
@@ -15,7 +16,9 @@ import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { Roles, RolesGuard } from "../auth/guards/roles.guard";
 import { JwtPayload } from "../auth/jwt.strategy";
 import { ArticlesService } from "./articles.service";
+import { AdminListArticlesQuery } from "./dto/admin-list-articles.query";
 import { CreateArticleDto } from "./dto/create-article.dto";
+import { AdminSearchArticlesQuery } from "./dto/search-articles.query";
 import { UpdateArticleDto } from "./dto/update-article.dto";
 
 @ApiTags("admin-articles")
@@ -27,8 +30,18 @@ export class AdminArticlesController {
   constructor(private readonly articlesService: ArticlesService) {}
 
   @Get()
-  list() {
-    return this.articlesService.listAdmin();
+  list(@Query() query: AdminListArticlesQuery) {
+    return this.articlesService.listAdmin(query.page, query.limit);
+  }
+
+  @Get("search")
+  search(@Query() query: AdminSearchArticlesQuery) {
+    return this.articlesService.searchAdmin(
+      query.q,
+      query.page,
+      query.limit,
+      query.status,
+    );
   }
 
   @Get(":id")

@@ -33,6 +33,17 @@ export function fetchRecentNews(
   return apiGet<ArticlesPageDto>(`/articles?${params}`);
 }
 
+export function searchArticles(q: string, page = 1, limit = 24) {
+  const params = new URLSearchParams({
+    q,
+    page: String(page),
+    limit: String(limit),
+  });
+  return apiGet<ArticlesPageDto & { query: string }>(
+    `/articles/search?${params}`,
+  );
+}
+
 export function fetchCategoryNews(category: CatalogId, limit = 50) {
   return fetchRecentNews(limit, category);
 }

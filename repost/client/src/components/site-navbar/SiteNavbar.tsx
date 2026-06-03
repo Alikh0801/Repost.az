@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useCatalog } from "../../app/context/catalog-context";
 import { useI18n } from "../../i18n";
@@ -43,13 +43,51 @@ export function SiteNavbar() {
 
   const dateLabel = useMemo(() => formatNavbarDate(now, locale), [now, locale]);
 
+  const [searchDraft, setSearchDraft] = useState("");
+
+  useEffect(() => {
+    setSearchDraft("");
+  }, [pathname]);
+
+  function submitNavbarSearch(event: FormEvent) {
+    event.preventDefault();
+    const q = searchDraft.trim();
+    if (q.length < 2) return;
+    navigate(`/search?q=${encodeURIComponent(q)}`);
+  }
+
   return (
     <header className="site-navbar">
       <PageContainer className="site-navbar__container">
       <div className="site-navbar__inner">
-        <time className="site-navbar__date" dateTime={dateLabel.iso}>
-          {dateLabel.label}
-        </time>
+        <div className="site-navbar__top-row">
+          <time className="site-navbar__date" dateTime={dateLabel.iso}>
+            {dateLabel.label}
+          </time>
+          <form
+            className="site-navbar__search"
+            role="search"
+            aria-label={t("search.navLabel")}
+            onSubmit={submitNavbarSearch}
+          >
+            <label className="visually-hidden" htmlFor="site-navbar-search">
+              {t("search.inputLabel")}
+            </label>
+            <input
+              id="site-navbar-search"
+              type="search"
+              className="site-navbar__search-input"
+              value={searchDraft}
+              onChange={(e) => setSearchDraft(e.target.value)}
+              placeholder={t("search.navPlaceholder")}
+              minLength={2}
+              autoComplete="off"
+            />
+            <button type="submit" className="site-navbar__search-btn">
+              {t("search.submit")}
+            </button>
+          </form>
+        </div>
         <nav className="site-navbar__nav" aria-label={t("nav.ariaLabel")}>
           <ul className="site-nav__list">
             {catalog.map(({ id, labelAz, labelRu }) => (

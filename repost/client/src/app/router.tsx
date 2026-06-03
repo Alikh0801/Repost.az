@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "../components/layout/AppShell";
 import { ArticlePage } from "../pages/article/ArticlePage";
 import { HomePage } from "../pages/home/HomePage";
+import { SearchPage } from "../pages/search/SearchPage";
 import { LegacyArticleDateRedirect } from "../pages/legacy/LegacyArticleDateRedirect";
 import { LegacyCategoryRedirect } from "../pages/legacy/LegacyCategoryRedirect";
 import { LegacyNewsRedirect } from "../pages/legacy/LegacyNewsRedirect";
@@ -13,6 +14,7 @@ export function AppRouter() {
       <Routes>
         <Route path="/" element={<AppShell />}>
           <Route index element={<HomePage />} />
+          <Route path="search" element={<SearchPage />} />
           <Route path="article/:articleId" element={<ArticlePage />} />
           <Route
             path="category/:legacyId/pg/:page"
