@@ -10,6 +10,7 @@ datasource db {
 
 enum ArticleStatus {
   draft
+  scheduled
   published
   archived
 }
@@ -78,6 +79,7 @@ model Article {
   updatedAt     DateTime       @updatedAt @map("updated_at")
 
   @@index([categorySlug, status, publishedAt])
+  @@index([status, publishedAt])
   @@index([isFeatured, featuredOrder])
   @@map("articles")
 }

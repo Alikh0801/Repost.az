@@ -21,6 +21,7 @@ import {
   updateTranslation,
   validateArticleForm,
 } from "../../lib/article-form";
+import { defaultScheduledBakuLocal } from "../../lib/baku-time";
 import { formatApiError } from "../../lib/format-api-error";
 import { resolveMediaUrl } from "../../lib/resolve-media-url";
 import { RichTextEditor } from "../../components/rich-text-editor/RichTextEditor";
@@ -29,6 +30,7 @@ import "./articles.css";
 
 const STATUS_OPTIONS: { value: ArticleStatus; label: string }[] = [
   { value: "draft", label: "Qaralama" },
+  { value: "scheduled", label: "Planlaşdırma" },
   { value: "published", label: "Dərc olunub" },
   { value: "archived", label: "Arxiv" },
 ];
@@ -186,12 +188,16 @@ export function ArticleEditPage() {
               <span>Status</span>
               <select
                 value={form.status ?? "draft"}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const status = e.target.value as ArticleStatus;
                   setForm((prev) => ({
                     ...prev,
-                    status: e.target.value as ArticleStatus,
-                  }))
-                }
+                    status,
+                    ...(status === "scheduled" && !prev.scheduledPublishAt
+                      ? { scheduledPublishAt: defaultScheduledBakuLocal() }
+                      : {}),
+                  }));
+                }}
               >
                 {STATUS_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>
@@ -200,6 +206,23 @@ export function ArticleEditPage() {
                 ))}
               </select>
             </label>
+
+            {(form.status ?? "draft") === "scheduled" ? (
+              <label className="field">
+                <span>Dərc tarixi və saatı (Bakı vaxtı)</span>
+                <input
+                  type="datetime-local"
+                  value={form.scheduledPublishAt ?? ""}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      scheduledPublishAt: e.target.value,
+                    }))
+                  }
+                  required
+                />
+              </label>
+            ) : null}
 
             <label className="field">
               <span>Slug (boş buraxıla bilər)</span>

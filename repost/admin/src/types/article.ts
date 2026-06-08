@@ -1,6 +1,6 @@
 export type CategoryId = string;
 
-export type ArticleStatus = "draft" | "published" | "archived";
+export type ArticleStatus = "draft" | "scheduled" | "published" | "archived";
 
 export type Locale = "az" | "ru";
 
@@ -35,5 +35,7 @@ export type ArticleFormPayload = {
   featuredOrder?: number;
   coverImageUrl?: string;
   publishNow?: boolean;
+  /** Bakı vaxtı: YYYY-MM-DDTHH:mm */
+  scheduledPublishAt?: string;
   translations: ArticleTranslation[];
 };

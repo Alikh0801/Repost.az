@@ -9,7 +9,9 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  Matches,
   MinLength,
+  ValidateIf,
   ValidateNested,
 } from "class-validator";
 import { ArticleTranslationDto } from "./article-translation.dto";
@@ -57,6 +59,15 @@ export class CreateArticleDto {
   @IsOptional()
   @IsBoolean()
   publishNow?: boolean;
+
+  /** Status `scheduled` olduqda: Bakı vaxtı ilə `YYYY-MM-DDTHH:mm` */
+  @ApiPropertyOptional({ example: "2026-05-30T14:30" })
+  @ValidateIf((dto: CreateArticleDto) => dto.status === ArticleStatus.scheduled)
+  @IsString()
+  @Matches(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, {
+    message: "scheduledPublishAt YYYY-MM-DDTHH:mm formatında olmalıdır (Bakı vaxtı)",
+  })
+  scheduledPublishAt?: string;
 
   @ApiProperty({ type: [ArticleTranslationDto], minItems: 1, maxItems: 2 })
   @IsArray()

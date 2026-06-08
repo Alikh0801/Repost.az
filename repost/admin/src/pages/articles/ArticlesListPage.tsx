@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { deleteArticle, fetchArticles, searchArticles } from "../../api/articles";
 import { ApiError } from "../../api/client";
 import { categoryLabel, useCategories } from "../../hooks/use-categories";
+import { formatBakuScheduleLabel } from "../../lib/baku-time";
 import type { AdminArticle } from "../../types/article";
 import "./articles.css";
 
 const STATUS_LABEL: Record<AdminArticle["status"], string> = {
   draft: "Qaralama",
+  scheduled: "Planlaşdırma",
   published: "Dərc",
   archived: "Arxiv",
 };
@@ -221,13 +223,18 @@ export function ArticlesListPage() {
                       <span className="admin-table__slug">{article.slug}</span>
                     </td>
                     <td>{categoryLabel(categories, article.category)}</td>
-                    <td>
-                      <span
-                        className={`status-pill status-pill--${article.status}`}
-                      >
-                        {STATUS_LABEL[article.status]}
+                  <td>
+                    <span
+                      className={`status-pill status-pill--${article.status}`}
+                    >
+                      {STATUS_LABEL[article.status]}
+                    </span>
+                    {article.status === "scheduled" && article.publishedAt ? (
+                      <span className="admin-table__schedule">
+                        {formatBakuScheduleLabel(article.publishedAt)}
                       </span>
-                    </td>
+                    ) : null}
+                  </td>
                     <td>{article.isFeatured ? "Bəli" : "—"}</td>
                     <td>{article.viewCount.toLocaleString("az-AZ")}</td>
                     <td className="admin-table__actions">

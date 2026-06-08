@@ -1,10 +1,12 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
 import { ArticleStatus, Prisma } from "@prisma/client";
 import slugify from "slugify";
+import { parseBakuDatetimeLocal } from "../common/baku-time";
 import { incrementDailyViews } from "../common/increment-daily-views";
 import { normalizeStoredMediaUrl } from "../common/media-url";
 import { TtlCache } from "../common/ttl-cache";
@@ -326,7 +328,10 @@ export class ArticlesService {
     userId: string,
   ) {
     const status = dto.status ?? ArticleStatus.draft;
-    const publishedAt = this.resolvePublishedAt(status);
+    const publishedAt = this.resolvePublishedAt(
+      status,
+      dto.scheduledPublishAt,
+    );
     const content = translationsToContent(dto.translations);
 
     const article = await this.prisma.article.create({
@@ -365,7 +370,13 @@ export class ArticlesService {
 
     const status = dto.status ?? existing.status;
     const publishNow = dto.publishNow === true;
-    const publishedAt = this.resolvePublishedAtForUpdate(status, publishNow, existing.publishedAt);
+    const publishedAt = this.resolvePublishedAtForUpdate(
+      status,
+      publishNow,
+      existing.status,
+      existing.publishedAt,
+      dto.scheduledPublishAt,
+    );
 
     let contentUpdate: Prisma.InputJsonValue | undefined;
     if (dto.translations?.length) {
@@ -418,25 +429,93 @@ export class ArticlesService {
     return { deleted: true };
   }
 
-  /** Create: dərc olunan xəbərlər üçün indi. */
-  private resolvePublishedAt(status: ArticleStatus): Date | null {
-    if (status !== ArticleStatus.published) {
-      return null;
+  async publishDueScheduledArticles(): Promise<number> {
+    const now = new Date();
+    const result = await this.prisma.article.updateMany({
+      where: {
+        status: ArticleStatus.scheduled,
+        publishedAt: { lte: now },
+      },
+      data: { status: ArticleStatus.published },
+    });
+
+    if (result.count > 0) {
+      this.clearPublicCaches();
     }
-    return new Date();
+
+    return result.count;
   }
 
-  /** Update: yalnız publishNow=true olarsa publishedAt indi olur; yoxdursa saxlanılır. */
+  /** Create: dərc → indi; planlaşdırma → gələcək Bakı vaxtı. */
+  private resolvePublishedAt(
+    status: ArticleStatus,
+    scheduledPublishAt?: string,
+  ): Date | null {
+    if (status === ArticleStatus.scheduled) {
+      return this.requireFutureBakuSchedule(scheduledPublishAt);
+    }
+    if (status === ArticleStatus.published) {
+      return new Date();
+    }
+    return null;
+  }
+
+  /** Update: status dəyişikliyinə görə publishedAt yenilənir. */
   private resolvePublishedAtForUpdate(
     status: ArticleStatus,
     publishNow: boolean,
+    previousStatus: ArticleStatus,
     existingPublishedAt: Date | null,
+    scheduledPublishAt?: string,
   ): Date | null {
-    if (status !== ArticleStatus.published) {
-      return null;
+    if (status === ArticleStatus.scheduled) {
+      if (scheduledPublishAt) {
+        return this.requireFutureBakuSchedule(scheduledPublishAt);
+      }
+      if (existingPublishedAt) {
+        return existingPublishedAt;
+      }
+      throw new BadRequestException(
+        "Planlaşdırma statusu üçün tarix və saat seçilməlidir",
+      );
     }
-    if (publishNow) return new Date();
-    return existingPublishedAt ?? new Date();
+
+    if (status === ArticleStatus.published) {
+      if (publishNow) return new Date();
+      if (
+        previousStatus === ArticleStatus.scheduled &&
+        existingPublishedAt &&
+        existingPublishedAt.getTime() > Date.now()
+      ) {
+        return new Date();
+      }
+      return existingPublishedAt ?? new Date();
+    }
+
+    return null;
+  }
+
+  private requireFutureBakuSchedule(scheduledPublishAt?: string): Date {
+    if (!scheduledPublishAt?.trim()) {
+      throw new BadRequestException(
+        "Planlaşdırma statusu üçün tarix və saat seçilməlidir",
+      );
+    }
+
+    const at = parseBakuDatetimeLocal(scheduledPublishAt);
+    if (!at) {
+      throw new BadRequestException(
+        "Planlaşdırma tarixi düzgün deyil (Bakı vaxtı, YYYY-MM-DDTHH:mm)",
+      );
+    }
+
+    if (at.getTime() <= Date.now()) {
+      throw new BadRequestException(
+        "Planlaşdırma vaxtı gələcək olmalıdır (Bakı vaxtı)",
+      );
+    }
+
+    return at;
   }
 
   private buildSlug(source: string): string {

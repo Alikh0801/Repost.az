@@ -1,3 +1,7 @@
+import {
+  defaultScheduledBakuLocal,
+  utcIsoToBakuDatetimeLocal,
+} from "./baku-time";
 import type {
   AdminArticle,
   ArticleFormPayload,
@@ -28,6 +32,7 @@ export function emptyArticleForm(): ArticleFormPayload {
     status: "draft",
     isFeatured: false,
     publishNow: false,
+    scheduledPublishAt: defaultScheduledBakuLocal(),
     translations: LOCALES.map(emptyTranslation),
   };
 }
@@ -43,6 +48,10 @@ export function articleToForm(article: AdminArticle): ArticleFormPayload {
     featuredOrder: article.featuredOrder ?? undefined,
     coverImageUrl: article.coverImageUrl ?? undefined,
     publishNow: false,
+    scheduledPublishAt:
+      article.status === "scheduled" && article.publishedAt
+        ? utcIsoToBakuDatetimeLocal(article.publishedAt)
+        : defaultScheduledBakuLocal(),
     translations: LOCALES.map(
       (locale) => byLocale.get(locale) ?? emptyTranslation(locale),
     ),
@@ -164,6 +173,13 @@ export function validateArticleForm(
     return "Azərbaycan: mətn boş ola bilməz";
   }
 
+  if (form.status === "scheduled") {
+    const at = form.scheduledPublishAt?.trim() ?? "";
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(at)) {
+      return "Planlaşdırma: tarix və saat seçilməlidir (Bakı vaxtı)";
+    }
+  }
+
   const ru = getTranslation(form, "ru");
   if (!ruHasAnyInput(bodyDraft, ru)) {
     return null;
@@ -196,6 +212,9 @@ export function normalizeArticlePayload(
     ...(coverImageUrl ? { coverImageUrl } : {}),
     ...(form.featuredOrder != null ? { featuredOrder: form.featuredOrder } : {}),
     ...(form.publishNow ? { publishNow: true } : {}),
+    ...(form.status === "scheduled" && form.scheduledPublishAt
+      ? { scheduledPublishAt: form.scheduledPublishAt.trim() }
+      : {}),
     translations: LOCALES.map((locale) => {
       const t = getTranslation(form, locale);
       const title = t.title.trim();
