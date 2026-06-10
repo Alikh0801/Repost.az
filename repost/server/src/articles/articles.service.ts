@@ -231,7 +231,7 @@ export class ArticlesService {
       Promise.all([
         this.prisma.article.count(),
         this.prisma.article.findMany({
-          orderBy: [{ updatedAt: "desc" }],
+          orderBy: [{ createdAt: "desc" }],
           skip,
           take,
         }),

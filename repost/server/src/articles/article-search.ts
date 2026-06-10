@@ -114,7 +114,7 @@ export async function searchArticlesAdmin(
       FROM articles a
       WHERE ${textMatch}
       ${statusFilter}
-      ORDER BY a.updated_at DESC
+      ORDER BY a.created_at DESC
       LIMIT ${limit}
       OFFSET ${skip}
     `,
