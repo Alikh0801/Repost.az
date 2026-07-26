@@ -3,7 +3,7 @@ import type { AppMessages } from "../schema";
 export const az: AppMessages = {
   sidebar: {
     ariaNav: "Sayt menyusu",
-    brandTagline: "Azərbaycanın ən çox oxunan xəbər portalı",
+    brandTagline: "Obyektiv, tərəfsiz və qərəzsiz xəbər portalı",
     lang: "Dil",
     lightMode: "İşıq mövzusu",
     darkMode: "Qaranlıq mövzusu",
@@ -78,7 +78,7 @@ export const az: AppMessages = {
     navPlaceholder: "",
   },
   seo: {
-    homeTitle: "Repost.az — Azərbaycanın ən çox oxunan xəbər portalı",
+    homeTitle: "Repost.az — Obyektiv, tərəfsiz və qərəzsiz xəbər portalı",
     homeDescription:
       "Siyasət, iqtisadiyyat, idman, cəmiyyət və dünya xəbərləri. Repost.az — Azərbaycanın xəbər portalı.",
     articleNotFoundTitle: "Xəbər tapılmadı | Repost.az",

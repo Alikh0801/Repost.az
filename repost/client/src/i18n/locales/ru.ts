@@ -3,7 +3,7 @@ import type { AppMessages } from "../schema";
 export const ru: AppMessages = {
   sidebar: {
     ariaNav: "Меню сайта",
-    brandTagline: "Самый читаемый новостной портал Азербайджана",
+    brandTagline: "Объективный, беспристрастный и непредвзятый новостной портал",
     lang: "Язык",
     lightMode: "Светлая тема",
     darkMode: "Тёмная тема",
@@ -78,7 +78,7 @@ export const ru: AppMessages = {
     navPlaceholder: "",
   },
   seo: {
-    homeTitle: "Repost.az — Самый читаемый новостной портал Азербайджана",
+    homeTitle: "Repost.az — Объективный, беспристрастный и непредвзятый новостной портал",
     homeDescription:
       "Политика, экономика, спорт, общество и мировые новости. Repost.az — новостной портал Азербайджана.",
     articleNotFoundTitle: "Новость не найдена | Repost.az",
