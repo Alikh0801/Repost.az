@@ -73,14 +73,14 @@ export const az: AppMessages = {
     noResults: "Heç bir xəbər tapılmadı.",
     seoTitle: "Axtarış: {query} | Repost.az",
     seoDescription:
-      "Repost.az xəbər portalında axtarış — siyasət, iqtisadiyyat, idman və digər rubrikalar.",
+      "Obyektiv, tərəfsiz və qərəzsiz xəbər portalı Repost.az-da axtarış — siyasət, iqtisadiyyat, idman və digər rubrikalar.",
     navLabel: "Saytda axtarış",
     navPlaceholder: "",
   },
   seo: {
     homeTitle: "Repost.az — Obyektiv, tərəfsiz və qərəzsiz xəbər portalı",
     homeDescription:
-      "Siyasət, iqtisadiyyat, idman, cəmiyyət və dünya xəbərləri. Repost.az — Azərbaycanın xəbər portalı.",
+      "Obyektiv, tərəfsiz və qərəzsiz xəbər portalı. Siyasət, iqtisadiyyat, idman, cəmiyyət və dünya xəbərləri — Repost.az.",
     articleNotFoundTitle: "Xəbər tapılmadı | Repost.az",
     articleNotFoundDescription:
       "Axtardığınız xəbər tapılmadı və ya silinib. Repost.az ana səhifəsinə qayıdın.",

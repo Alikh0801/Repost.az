@@ -19,14 +19,33 @@ function upsertMeta(
   content: string,
 ) {
   if (!content) return;
-  const selector = `meta[${attribute}="${key}"][${META_ATTR}]`;
-  let el = document.head.querySelector<HTMLMetaElement>(selector);
+  const managedSelector = `meta[${attribute}="${key}"][${META_ATTR}]`;
+  let el = document.head.querySelector<HTMLMetaElement>(managedSelector);
+
+  // Reuse the static <meta> from index.html when present so crawlers
+  // never see duplicate description/title-related tags.
+  if (!el) {
+    const existing = document.head.querySelectorAll<HTMLMetaElement>(
+      `meta[${attribute}="${key}"]`,
+    );
+    el = existing[0] ?? null;
+    if (el) el.setAttribute(META_ATTR, "");
+  }
+
   if (!el) {
     el = document.createElement("meta");
     el.setAttribute(attribute, key);
     el.setAttribute(META_ATTR, "");
     document.head.appendChild(el);
   }
+
+  // Drop any leftover duplicates (e.g. static + previously injected).
+  document.head
+    .querySelectorAll<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
+    .forEach((node) => {
+      if (node !== el) node.remove();
+    });
+
   el.setAttribute("content", content);
 }
 
