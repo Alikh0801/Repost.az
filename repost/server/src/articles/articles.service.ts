@@ -492,7 +492,8 @@ export class ArticlesService {
       return existingPublishedAt ?? new Date();
     }
 
-    return null;
+    // draft/archived: köhnə dərc tarixini saxla ki, yenidən dərc olunanda itməsin
+    return existingPublishedAt;
   }
 
   private requireFutureBakuSchedule(scheduledPublishAt?: string): Date {
