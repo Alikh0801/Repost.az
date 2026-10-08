@@ -10,8 +10,28 @@ export class ApiError extends Error {
   }
 }
 
+/** 401 və ya vaxtı bitmiş token: AuthProvider bunu dinləyib login səhifəsinə yönləndirir. */
+export const AUTH_EXPIRED_EVENT = "repost:auth-expired";
+
+function isTokenExpired(token: string): boolean {
+  try {
+    const part = token.split(".")[1] ?? "";
+    const payload = JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/"))) as {
+      exp?: number;
+    };
+    return typeof payload.exp === "number" && payload.exp * 1000 <= Date.now();
+  } catch {
+    return true;
+  }
+}
+
 export function getToken(): string | null {
-  return localStorage.getItem(TOKEN_KEY);
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token && isTokenExpired(token)) {
+    localStorage.removeItem(TOKEN_KEY);
+    return null;
+  }
+  return token;
 }
 
 export function setToken(token: string) {
@@ -54,6 +74,12 @@ export async function apiRequest<T>(
           ? JSON.stringify(body)
           : undefined,
   });
+
+  if (response.status === 401 && auth) {
+    clearToken();
+    window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
+    throw new ApiError("Sessiyanın vaxtı bitib. Yenidən daxil olun.", 401);
+  }
 
   if (!response.ok) {
     let message = response.statusText;

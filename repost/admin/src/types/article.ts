@@ -32,8 +32,8 @@ export type ArticleFormPayload = {
   category: CategoryId;
   status?: ArticleStatus;
   isFeatured?: boolean;
-  featuredOrder?: number;
-  coverImageUrl?: string;
+  featuredOrder?: number | null;
+  coverImageUrl?: string | null;
   publishNow?: boolean;
   /** Bakı vaxtı: YYYY-MM-DDTHH:mm */
   scheduledPublishAt?: string;

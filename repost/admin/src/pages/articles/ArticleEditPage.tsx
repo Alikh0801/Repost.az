@@ -80,6 +80,10 @@ export function ArticleEditPage() {
 
   const { categories } = useCategories();
   const categoryOptions = categories.map((c) => ({ id: c.slug, label: c.labelAz }));
+  // Yeni xəbərin standart kateqoriyası silinibsə, siyahıdakı ilk kateqoriya istifadə olunur
+  const category = categoryOptions.some((c) => c.id === form.category)
+    ? form.category
+    : (categoryOptions[0]?.id ?? form.category);
   const translation = getTranslation(form, activeLocale);
   const localeRequired = activeLocale === "az";
 
@@ -104,6 +108,7 @@ export function ArticleEditPage() {
 
     const formWithBodies = {
       ...form,
+      category,
       translations: form.translations.map((t) => ({
         ...t,
         body: textToBody(bodyDraft[t.locale]),
@@ -168,7 +173,7 @@ export function ArticleEditPage() {
             <label className="field">
               <span>Kateqoriya</span>
               <select
-                value={form.category}
+                value={category}
                 onChange={(e) =>
                   setForm((prev) => ({
                     ...prev,
@@ -277,11 +282,20 @@ export function ArticleEditPage() {
           </label>
 
           {form.coverImageUrl ? (
-            <img
-              className="article-form__preview"
-              src={resolveMediaUrl(form.coverImageUrl)}
-              alt="Önizləmə"
-            />
+            <div>
+              <img
+                className="article-form__preview"
+                src={resolveMediaUrl(form.coverImageUrl)}
+                alt="Önizləmə"
+              />
+              <button
+                type="button"
+                className="btn btn--ghost"
+                onClick={() => setForm((prev) => ({ ...prev, coverImageUrl: null }))}
+              >
+                Şəkli sil
+              </button>
+            </div>
           ) : null}
         </section>
 

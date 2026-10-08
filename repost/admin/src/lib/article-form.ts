@@ -209,8 +209,9 @@ export function normalizeArticlePayload(
     status: form.status,
     isFeatured: form.isFeatured,
     ...(slug ? { slug } : {}),
-    ...(coverImageUrl ? { coverImageUrl } : {}),
-    ...(form.featuredOrder != null ? { featuredOrder: form.featuredOrder } : {}),
+    // null göndərilir ki, silinmiş şəkil / təmizlənmiş sıra serverdə də silinsin
+    coverImageUrl: coverImageUrl || null,
+    featuredOrder: form.featuredOrder ?? null,
     ...(form.publishNow ? { publishNow: true } : {}),
     ...(form.status === "scheduled" && form.scheduledPublishAt
       ? { scheduledPublishAt: form.scheduledPublishAt.trim() }

@@ -2,12 +2,13 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 import { login as apiLogin } from "../api/auth";
-import { clearToken, getToken } from "../api/client";
+import { AUTH_EXPIRED_EVENT, clearToken, getToken } from "../api/client";
 
 type AuthContextValue = {
   isAuthenticated: boolean;
@@ -28,6 +29,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(() => {
     clearToken();
     setIsAuthenticated(false);
+  }, []);
+
+  useEffect(() => {
+    const onExpired = () => setIsAuthenticated(false);
+    window.addEventListener(AUTH_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onExpired);
   }, []);
 
   const value = useMemo(
