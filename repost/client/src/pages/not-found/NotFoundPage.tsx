@@ -11,7 +11,7 @@ export function NotFoundPage() {
   return (
     <>
       <PageMeta
-        title={t("seo.articleNotFoundTitle")}
+        title={t("notFound.seoTitle")}
         description={t("seo.articleNotFoundDescription")}
         canonicalPath="/"
         locale={locale}
@@ -21,12 +21,12 @@ export function NotFoundPage() {
       <PageContainer as="main" className="article-page">
         <div className="article-page__not-found">
           <h1 className="article-page__not-found-title">
-            {t("article.notFoundTitle")}
+            {t("notFound.title")}
           </h1>
           <p className="article-page__not-found-text">
-            {t("article.notFoundText")}
+            {t("notFound.text")}
           </p>
-          <Link className="article-page__back" to="/">
+          <Link className="article-page__home-btn" to="/">
             {t("article.backToHome")}
           </Link>
         </div>

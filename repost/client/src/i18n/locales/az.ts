@@ -43,6 +43,14 @@ export const az: AppMessages = {
     notFoundText: "Axtardığınız material mövcud deyil və ya silinib.",
     relatedTitle: "Oxşar xəbərlər",
     relatedHint: "Eyni rubrikadan və digər bölmələrdən seçilmiş aktual materiallar.",
+    share: "Paylaş",
+    copyLink: "Linki kopyala",
+    linkCopied: "Link kopyalandı",
+  },
+  notFound: {
+    title: "Səhifə tapılmadı",
+    text: "Axtardığınız səhifə mövcud deyil və ya köçürülüb.",
+    seoTitle: "Səhifə tapılmadı | Repost.az",
   },
   nav: {
     ariaLabel: "Kateqoriyalar",

@@ -100,5 +100,6 @@
 @media (max-width: 640px) {
   .category-news-grid__list {
     grid-template-columns: 1fr;
+    gap: 0.65rem;
   }
 }

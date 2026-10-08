@@ -4,7 +4,7 @@ import { useCatalog } from "../../app/context/use-catalog";
 import { useI18n } from "../../i18n";
 import { useHeroNews } from "../../shared/hooks/use-hero-news";
 import { articlePath } from "../../shared/lib/article-path";
-import { formatArticleDate } from "../../shared/lib/format-article-date";
+import { formatNewsPublished } from "../../shared/lib/format-news-published";
 import "./hero-slider.css";
 
 const AUTOPLAY_MS = 6000;
@@ -222,7 +222,7 @@ export function HeroSlider() {
                   className="hero-slider__date"
                   dateTime={slide.publishedAt}
                 >
-                  {formatArticleDate(slide.publishedAt, locale)}
+                  {formatNewsPublished(slide.publishedAt, locale, t("news.today"))}
                 </time>
                 <h2 className="hero-slider__title">
                   <Link
@@ -246,26 +246,16 @@ export function HeroSlider() {
       </div>
 
       {slideCount > 1 && (
-        <>
-          <div className="hero-slider__controls">
-            <button
-              type="button"
-              className="hero-slider__arrow"
-              onClick={goPrev}
-              aria-label={t("hero.prevSlide")}
-            >
-              <ChevronIcon direction="left" />
-            </button>
-            <button
-              type="button"
-              className="hero-slider__arrow"
-              onClick={goNext}
-              aria-label={t("hero.nextSlide")}
-            >
-              <ChevronIcon direction="right" />
-            </button>
-          </div>
-
+        // Oxlar və nöqtələr bir yerdə, aşağı küncdə: başlıq/mətnin üstünə düşmür
+        <div className="hero-slider__nav">
+          <button
+            type="button"
+            className="hero-slider__arrow"
+            onClick={goPrev}
+            aria-label={t("hero.prevSlide")}
+          >
+            <ChevronIcon direction="left" />
+          </button>
           <div
             className="hero-slider__dots"
             role="tablist"
@@ -283,7 +273,15 @@ export function HeroSlider() {
               />
             ))}
           </div>
-        </>
+          <button
+            type="button"
+            className="hero-slider__arrow"
+            onClick={goNext}
+            aria-label={t("hero.nextSlide")}
+          >
+            <ChevronIcon direction="right" />
+          </button>
+        </div>
       )}
     </section>
   );

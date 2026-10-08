@@ -52,5 +52,6 @@
 @media (max-width: 640px) {
   .related-news-section__list {
     grid-template-columns: 1fr;
+    gap: 0.65rem;
   }
 }

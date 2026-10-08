@@ -86,6 +86,13 @@
   list-style: none;
 }
 
+@media (max-width: 640px) {
+  .search-page__grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
 .search-page__pagination {
   display: flex;
   align-items: center;

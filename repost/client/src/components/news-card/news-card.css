@@ -24,6 +24,8 @@
   border-radius: 0.35rem 0.35rem 0 0;
   /* overflow:hidden + loading=lazy iOS Safari-da şəkli qırır */
   overflow: clip;
+  /* Şəkil yüklənənə qədər boş qutu görünməsin */
+  background: var(--main-surface-raised);
 }
 
 .news-card__category-badge {
@@ -34,14 +36,14 @@
   display: inline-flex;
   align-items: center;
   max-width: calc(100% - 1.2rem);
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-  background: #a8000b;
-  color: #fff;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  background: var(--accent);
+  color: #f8f3ec;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -143,6 +145,70 @@
 
   .news-card__title-link {
     font-size: clamp(0.95rem, 0.88rem + 0.2vw, 1.12rem);
+  }
+}
+
+/* Mobil: yığcam siyahı (solda kiçik şəkil, sağda başlıq) — lent daha tez oxunur.
+   Ana səhifə lentinin ilk xəbəri böyük qalır. */
+@media (max-width: 640px) {
+  .news-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .news-card__media {
+    flex: 0 0 38%;
+    aspect-ratio: 4 / 3;
+    border-radius: 0.35rem 0 0 0.35rem;
+  }
+
+  .news-card__category-badge {
+    top: 0.35rem;
+    left: 0.35rem;
+    max-width: calc(100% - 0.7rem);
+    padding: 0.12rem 0.35rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+  }
+
+  .news-card__body {
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .news-card__title {
+    min-height: 0;
+  }
+
+  .news-card__title-link {
+    font-size: 0.9rem;
+  }
+
+  .category-news-grid__item:first-child .news-card {
+    flex-direction: column;
+  }
+
+  .category-news-grid__item:first-child .news-card__media {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.35rem 0.35rem 0 0;
+  }
+
+  .category-news-grid__item:first-child .news-card__category-badge {
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+  }
+
+  .category-news-grid__item:first-child .news-card__body {
+    padding: 0.85rem 0.95rem 1rem;
+  }
+
+  .category-news-grid__item:first-child .news-card__title-link {
+    font-size: 1.05rem;
   }
 }
 

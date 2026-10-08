@@ -156,38 +156,37 @@
   border-radius: 2px;
 }
 
-.hero-slider__controls {
+.hero-slider__nav {
   position: absolute;
-  inset: 0;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 0.35rem;
-  pointer-events: none;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  background: rgb(26 20 16 / 0.45);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
 }
 
 .hero-slider__arrow {
-  pointer-events: auto;
   display: grid;
   place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2rem;
+  height: 2rem;
   margin: 0;
   padding: 0;
   color: #f8f3ec;
-  background: rgb(26 20 16 / 0.42);
+  background: transparent;
   border: 1px solid rgb(255 255 255 / 0.22);
   border-radius: 999px;
   cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition:
-    background 0.15s ease,
-    transform 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .hero-slider__arrow:hover {
-  background: rgb(26 20 16 / 0.62);
-  transform: scale(1.04);
+  background: rgb(255 255 255 / 0.14);
 }
 
 .hero-slider__arrow:focus-visible {
@@ -196,21 +195,15 @@
 }
 
 .hero-slider__chevron {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1rem;
+  height: 1rem;
 }
 
 .hero-slider__dots {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.5rem;
-  background: rgb(26 20 16 / 0.38);
-  border-radius: 999px;
-  backdrop-filter: blur(6px);
+  padding: 0 0.3rem;
 }
 
 .hero-slider__dot {
@@ -272,28 +265,18 @@
   }
 }
 
+/* Mobil: oxlar mətni örtməsin — sürüşdürmə + nöqtələr kifayətdir */
 @media (max-width: 899px) {
-  .hero-slider__controls {
-    display: flex;
-    padding: 0 0.2rem;
+  .hero-slider__nav {
+    left: 50%;
+    right: auto;
+    bottom: 0.65rem;
+    transform: translateX(-50%);
+    padding: 0.35rem 0.25rem;
   }
 
   .hero-slider__arrow {
-    width: 2rem;
-    height: 2rem;
-    background: rgb(26 20 16 / 0.55);
-  }
-
-  .hero-slider__chevron {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .hero-slider__dots {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    bottom: 0.65rem;
+    display: none;
   }
 }
 
@@ -307,9 +290,5 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-slider__track {
     transition: none;
-  }
-
-  .hero-slider__arrow:hover {
-    transform: none;
   }
 }

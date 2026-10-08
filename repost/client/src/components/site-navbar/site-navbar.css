@@ -37,11 +37,16 @@
 .site-navbar__search-input {
   flex: 1;
   min-width: 0;
-  padding: 0.35rem 0.55rem;
+  padding: 0.35rem 0.55rem 0.35rem 1.85rem;
+  /* Böyüdücü ikon (placeholder mətni olmadan sahənin məqsədi aydın olsun) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8580' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.55rem center;
+  background-size: 0.95rem;
   font-family: var(--font-sans);
   font-size: 0.78rem;
   color: inherit;
-  background: var(--main-surface-raised);
+  background-color: var(--main-surface-raised);
   border: 1px solid var(--main-border);
   border-radius: 0.3rem;
 }
@@ -62,6 +67,10 @@
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;
+}
+
+.site-navbar__search-btn:hover {
+  filter: brightness(1.1);
 }
 
 .site-navbar__date {
@@ -145,8 +154,9 @@
 }
 
 @media (max-width: 899px) {
+  /* Mobildə yalnız yuxarı loqo zolağı yapışır: ekranın üçdə biri başlığa getməsin */
   .site-navbar {
-    top: var(--mobile-top-bar-height);
+    position: static;
     padding-block: 0.25rem 0;
   }
 
@@ -175,19 +185,34 @@
   }
 
   .site-navbar__nav {
-    display: flex;
-    justify-content: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
+  .site-navbar__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Bir sətir, üfüqi sürüşdürmə: kateqoriya sayı artanda başlıq hündürləşmir */
   .site-nav__list {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem 0.9rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    /* Sığanda mərkəzdə, sığmayanda soldan sürüşür */
+    width: max-content;
+    margin-inline: auto;
+    gap: 1.1rem;
     padding-bottom: 0.35rem;
   }
 
   .site-nav__tab {
     white-space: nowrap;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-navbar__date {
+    display: none;
   }
 }

@@ -3,15 +3,16 @@ import { Link, useParams } from "react-router-dom";
 import { ArticleBody } from "../../components/article-body/ArticleBody";
 import { PageContainer } from "../../components/page-container/PageContainer";
 import { RelatedNewsSection } from "../../components/related-news-section/RelatedNewsSection";
+import { ShareBar } from "../../components/share-bar/ShareBar";
 import { SiteNavbar } from "../../components/site-navbar/SiteNavbar";
-import { useCatalog } from "../../app/context/use-catalog";
+import { categoryHomePath, useCatalog } from "../../app/context/use-catalog";
 import { useI18n } from "../../i18n";
 import { useArticle } from "../../shared/hooks/use-article";
 import { articlePath } from "../../shared/lib/article-path";
 import { formatNewsPublished } from "../../shared/lib/format-news-published";
 import { ArticleJsonLd } from "../../shared/seo/ArticleJsonLd";
 import { PageMeta } from "../../shared/seo/PageMeta";
-import { SITE_NAME } from "../../shared/seo/site-config";
+import { absoluteUrl, SITE_NAME } from "../../shared/seo/site-config";
 import { truncateMetaDescription } from "../../shared/seo/set-page-meta";
 import "./article-page.css";
 
@@ -61,7 +62,7 @@ export function ArticlePage() {
             <p className="article-page__not-found-text">
               {t("article.notFoundText")}
             </p>
-            <Link className="article-page__back" to="/">
+            <Link className="article-page__home-btn" to="/">
               {t("article.backToHome")}
             </Link>
           </div>
@@ -100,13 +101,22 @@ export function ArticlePage() {
 
         <article className="article-detail">
           <header className="article-detail__header">
-            <span className="article-detail__category">
+            <Link
+              className="article-detail__category"
+              to={categoryHomePath(article.category)}
+            >
               {categoryLabel(article.category)}
-            </span>
+            </Link>
             <h1 className="article-detail__title">{article.title}</h1>
-            <p className="article-detail__meta">
-              <time dateTime={article.publishedAt}>{publishedLabel}</time>
-            </p>
+            <div className="article-detail__meta-row">
+              <p className="article-detail__meta">
+                <time dateTime={article.publishedAt}>{publishedLabel}</time>
+              </p>
+              <ShareBar
+                url={absoluteUrl(articlePath(article))}
+                title={article.title}
+              />
+            </div>
           </header>
 
           <figure className="article-detail__figure">

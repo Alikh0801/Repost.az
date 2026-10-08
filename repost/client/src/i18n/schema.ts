@@ -42,6 +42,14 @@ export type AppMessages = {
     notFoundText: string;
     relatedTitle: string;
     relatedHint: string;
+    share: string;
+    copyLink: string;
+    linkCopied: string;
+  };
+  notFound: {
+    title: string;
+    text: string;
+    seoTitle: string;
   };
   nav: {
     ariaLabel: string;
