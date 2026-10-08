@@ -27,6 +27,8 @@ services:
         value: https://repost-api-cv3y.onrender.com
       - key: SITE_URL
         value: https://repost-az.vercel.app
+      - key: TRUST_PROXY_HOPS
+        value: "1"
       - key: VIEW_BOOST_ENABLED
         value: false
       - key: VIEW_BOOST_WINDOW_HOURS

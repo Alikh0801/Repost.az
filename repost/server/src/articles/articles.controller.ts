@@ -14,6 +14,9 @@ import { FeaturedArticlesQuery } from "./dto/featured-articles.query";
 import { ListArticlesQuery } from "./dto/list-articles.query";
 import { SearchArticlesQuery } from "./dto/search-articles.query";
 
+const NON_READER_UA =
+  /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|headless|lighthouse|pagespeed|curl|wget|python|axios|node-fetch|go-http|okhttp|java\//i;
+
 @ApiTags("articles")
 @Controller("articles")
 export class ArticlesController {
@@ -54,11 +57,14 @@ export class ArticlesController {
   @Post(":slug/views")
   @NoStore()
   incrementViews(@Param("slug") slug: string, @Req() req: Request) {
-    const clientKey =
-      (typeof req.ip === "string" && req.ip) ||
-      req.socket.remoteAddress ||
-      "unknown";
-    return this.articlesService.incrementViews(slug, clientKey);
+    const userAgent = req.get("user-agent")?.trim() ?? "";
+    if (!userAgent || NON_READER_UA.test(userAgent)) {
+      return this.articlesService.getViewCount(slug);
+    }
+
+    const ip = req.ip || req.socket.remoteAddress || "unknown";
+    // CGNAT arxasında eyni IP-ni paylaşan fərqli oxucuları ayırmaq üçün UA da açara daxildir
+    return this.articlesService.incrementViews(slug, `${ip}|${userAgent}`);
   }
 
   @Get(":slug")

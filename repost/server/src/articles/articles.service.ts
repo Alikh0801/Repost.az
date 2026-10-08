@@ -180,14 +180,7 @@ export class ArticlesService {
     const throttleUntil = this.viewThrottle.get(throttleKey);
 
     if (throttleUntil && now < throttleUntil) {
-      const article = await this.prisma.article.findFirst({
-        where: { slug, status: ArticleStatus.published },
-        select: { viewCount: true },
-      });
-      if (!article) {
-        throw new NotFoundException("Article not found");
-      }
-      return { viewCount: article.viewCount };
+      return this.getViewCount(slug);
     }
 
     const result = await this.prisma.article.updateMany({
@@ -208,12 +201,18 @@ export class ArticlesService {
       }
     }
 
+    return this.getViewCount(slug);
+  }
+
+  async getViewCount(slug: string) {
     const article = await this.prisma.article.findFirst({
       where: { slug, status: ArticleStatus.published },
       select: { viewCount: true },
     });
-
-    return { viewCount: article?.viewCount ?? 0 };
+    if (!article) {
+      throw new NotFoundException("Article not found");
+    }
+    return { viewCount: article.viewCount };
   }
 
   private clearPublicCaches() {

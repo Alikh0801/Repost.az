@@ -25,6 +25,8 @@ async function bootstrap() {
   app.use(compression());
 
   const config = app.get(ConfigService);
+  // Render proxy arxasında req.ip real oxucu IP-si olsun; hop sayı saxta X-Forwarded-For-un qarşısını alır
+  app.set("trust proxy", Number(config.get<string>("TRUST_PROXY_HOPS", "1")));
   const port = Number(process.env.PORT) || config.get<number>("PORT", 3000);
   const corsOrigins = config
     .get<string>("CORS_ORIGINS", "http://localhost:5173")
