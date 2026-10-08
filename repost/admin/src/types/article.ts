@@ -4,6 +4,12 @@ export type ArticleStatus = "draft" | "scheduled" | "published" | "archived";
 
 export type Locale = "az" | "ru";
 
+export type AdminArticleSort =
+  | "created_desc"
+  | "created_asc"
+  | "published_desc"
+  | "published_asc";
+
 export type ArticleTranslation = {
   locale: Locale;
   title: string;

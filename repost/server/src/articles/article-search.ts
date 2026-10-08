@@ -6,6 +6,7 @@ export type ArticleSearchOptions = {
   page?: number;
   limit?: number;
   status?: ArticleStatus;
+  orderBy?: Prisma.Sql;
 };
 
 export type ArticleSearchResult = {
@@ -119,7 +120,7 @@ export async function searchArticlesAdmin(
       FROM articles a
       WHERE ${textMatch}
       ${statusFilter}
-      ORDER BY a.created_at DESC
+      ORDER BY ${options.orderBy ?? Prisma.sql`a.created_at DESC`}
       LIMIT ${limit}
       OFFSET ${skip}
     `,

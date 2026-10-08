@@ -31,7 +31,7 @@ export class AdminArticlesController {
 
   @Get()
   list(@Query() query: AdminListArticlesQuery) {
-    return this.articlesService.listAdmin(query.page, query.limit);
+    return this.articlesService.listAdmin(query.page, query.limit, query.sort);
   }
 
   @Get("search")
@@ -41,6 +41,7 @@ export class AdminArticlesController {
       query.page,
       query.limit,
       query.status,
+      query.sort,
     );
   }
 

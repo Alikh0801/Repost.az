@@ -31,6 +31,12 @@ import {
   searchArticlesAdmin,
 } from "./article-search";
 import { queryPublishedListRows } from "./article-list-query";
+import {
+  ADMIN_SORT_ORDER_BY,
+  ADMIN_SORT_SQL,
+  DEFAULT_ADMIN_ARTICLE_SORT,
+  type AdminArticleSort,
+} from "./admin-article-sort";
 
 const LATEST_FIRST = Prisma.sql`a.published_at DESC, a.created_at DESC`;
 
@@ -217,7 +223,11 @@ export class ArticlesService {
     this.relatedCache.clear();
   }
 
-  async listAdmin(page = 1, limit = 20) {
+  async listAdmin(
+    page = 1,
+    limit = 20,
+    sort: AdminArticleSort = DEFAULT_ADMIN_ARTICLE_SORT,
+  ) {
     const take = Math.min(Math.max(limit, 1), 100);
     const skip = (page - 1) * take;
 
@@ -225,7 +235,7 @@ export class ArticlesService {
       Promise.all([
         this.prisma.article.count(),
         this.prisma.article.findMany({
-          orderBy: [{ createdAt: "desc" }],
+          orderBy: ADMIN_SORT_ORDER_BY[sort],
           skip,
           take,
         }),
@@ -259,10 +269,16 @@ export class ArticlesService {
     };
   }
 
-  async searchAdmin(q: string, page = 1, limit = 50, status?: ArticleStatus) {
+  async searchAdmin(
+    q: string,
+    page = 1,
+    limit = 50,
+    status?: ArticleStatus,
+    sort: AdminArticleSort = DEFAULT_ADMIN_ARTICLE_SORT,
+  ) {
     const { articles, total, limit: take } = await searchArticlesAdmin(
       this.prisma,
-      { q, page, limit, status },
+      { q, page, limit, status, orderBy: ADMIN_SORT_SQL[sort] },
     );
 
     return {

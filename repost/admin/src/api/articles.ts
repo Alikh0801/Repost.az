@@ -1,4 +1,8 @@
-import type { AdminArticle, ArticleFormPayload } from "../types/article";
+import type {
+  AdminArticle,
+  AdminArticleSort,
+  ArticleFormPayload,
+} from "../types/article";
 import { apiRequest } from "./client";
 
 export type AdminArticlesPage = {
@@ -9,10 +13,15 @@ export type AdminArticlesPage = {
   totalPages: number;
 };
 
-export function fetchArticles(page = 1, limit = 20) {
+export function fetchArticles(
+  page = 1,
+  limit = 20,
+  sort: AdminArticleSort = "created_desc",
+) {
   const params = new URLSearchParams({
     page: String(page),
     limit: String(limit),
+    sort,
   });
   return apiRequest<AdminArticlesPage>(`/admin/articles?${params}`);
 }
@@ -35,11 +44,17 @@ export function updateArticle(id: string, payload: ArticleFormPayload) {
   });
 }
 
-export function searchArticles(q: string, page = 1, limit = 20) {
+export function searchArticles(
+  q: string,
+  page = 1,
+  limit = 20,
+  sort: AdminArticleSort = "created_desc",
+) {
   const params = new URLSearchParams({
     q,
     page: String(page),
     limit: String(limit),
+    sort,
   });
   return apiRequest<{
     items: AdminArticle[];

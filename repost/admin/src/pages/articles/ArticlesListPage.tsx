@@ -4,7 +4,7 @@ import { deleteArticle, fetchArticles, searchArticles } from "../../api/articles
 import { ApiError } from "../../api/client";
 import { categoryLabel, useCategories } from "../../hooks/use-categories";
 import { formatBakuScheduleLabel } from "../../lib/baku-time";
-import type { AdminArticle } from "../../types/article";
+import type { AdminArticle, AdminArticleSort } from "../../types/article";
 import "./articles.css";
 
 const STATUS_LABEL: Record<AdminArticle["status"], string> = {
@@ -13,6 +13,13 @@ const STATUS_LABEL: Record<AdminArticle["status"], string> = {
   published: "Dərc",
   archived: "Arxiv",
 };
+
+const SORT_OPTIONS: { value: AdminArticleSort; label: string }[] = [
+  { value: "created_desc", label: "Əlavə olunma: ən yeni" },
+  { value: "created_asc", label: "Əlavə olunma: ən köhnə" },
+  { value: "published_desc", label: "Dərc tarixi: ən yeni" },
+  { value: "published_asc", label: "Dərc tarixi: ən köhnə" },
+];
 
 const SEARCH_DEBOUNCE_MS = 350;
 const PAGE_SIZE = 20;
@@ -27,6 +34,7 @@ export function ArticlesListPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+  const [sort, setSort] = useState<AdminArticleSort>("created_desc");
   const wasSearchActive = useRef(false);
 
   const trimmedQuery = searchQuery.trim();
@@ -37,7 +45,7 @@ export function ArticlesListPage() {
       setLoading(true);
       setError(null);
       try {
-        const result = await fetchArticles(targetPage, PAGE_SIZE);
+        const result = await fetchArticles(targetPage, PAGE_SIZE, sort);
         setArticles(result.items);
         setPage(result.page);
         setTotalPages(result.totalPages);
@@ -49,7 +57,7 @@ export function ArticlesListPage() {
         setLoading(false);
       }
     },
-    [],
+    [sort],
   );
 
   useEffect(() => {
@@ -67,7 +75,7 @@ export function ArticlesListPage() {
     const timer = window.setTimeout(() => {
       setSearching(true);
       setError(null);
-      searchArticles(trimmedQuery, page, PAGE_SIZE)
+      searchArticles(trimmedQuery, page, PAGE_SIZE, sort)
         .then((result) => {
           if (!cancelled) {
             setArticles(result.items);
@@ -93,7 +101,7 @@ export function ArticlesListPage() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [trimmedQuery, isSearchActive, page]);
+  }, [trimmedQuery, isSearchActive, page, sort]);
 
   useEffect(() => {
     setPage(1);
@@ -119,7 +127,7 @@ export function ArticlesListPage() {
       }
 
       if (isSearchActive) {
-        const result = await searchArticles(trimmedQuery, page, PAGE_SIZE);
+        const result = await searchArticles(trimmedQuery, page, PAGE_SIZE, sort);
         setArticles(result.items);
         setTotal(result.total);
         setTotalPages(result.totalPages);
@@ -181,6 +189,23 @@ export function ArticlesListPage() {
         {searchQuery.trim().length > 0 && searchQuery.trim().length < 2 ? (
           <p className="admin-search-bar__hint">Ən azı 2 simvol daxil edin</p>
         ) : null}
+        <label className="admin-search-bar__field admin-search-bar__field--sort">
+          <span className="admin-search-bar__label">Sıralama</span>
+          <select
+            className="admin-search-bar__input"
+            value={sort}
+            onChange={(e) => {
+              setSort(e.target.value as AdminArticleSort);
+              setPage(1);
+            }}
+          >
+            {SORT_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
         {isSearchActive ? (
           <button
             type="button"
@@ -210,6 +235,7 @@ export function ArticlesListPage() {
                   <th>Başlıq (AZ)</th>
                   <th>Kateqoriya</th>
                   <th>Status</th>
+                  <th>Tarix</th>
                   <th>Manşet</th>
                   <th>Oxunuş</th>
                   <th aria-label="Əməliyyatlar" />
@@ -229,11 +255,16 @@ export function ArticlesListPage() {
                     >
                       {STATUS_LABEL[article.status]}
                     </span>
-                    {article.status === "scheduled" && article.publishedAt ? (
-                      <span className="admin-table__schedule">
-                        {formatBakuScheduleLabel(article.publishedAt)}
-                      </span>
-                    ) : null}
+                  </td>
+                  <td>
+                    <span className="admin-table__date">
+                      {article.publishedAt
+                        ? `${article.status === "scheduled" ? "Plan" : "Dərc"}: ${formatBakuScheduleLabel(article.publishedAt)}`
+                        : "Dərc olunmayıb"}
+                    </span>
+                    <span className="admin-table__slug">
+                      Əlavə: {formatBakuScheduleLabel(article.createdAt)}
+                    </span>
                   </td>
                     <td>{article.isFeatured ? "Bəli" : "—"}</td>
                     <td>{article.viewCount.toLocaleString("az-AZ")}</td>
