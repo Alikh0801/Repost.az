@@ -63,8 +63,7 @@ export class ArticlesController {
     }
 
     const ip = req.ip || req.socket.remoteAddress || "unknown";
-    // CGNAT arxasında eyni IP-ni paylaşan fərqli oxucuları ayırmaq üçün UA da açara daxildir
-    return this.articlesService.incrementViews(slug, `${ip}|${userAgent}`);
+    return this.articlesService.incrementViews(slug, ip, userAgent);
   }
 
   @Get(":slug")

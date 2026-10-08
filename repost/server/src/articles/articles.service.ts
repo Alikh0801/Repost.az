@@ -4,9 +4,11 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { ArticleStatus, Prisma } from "@prisma/client";
 import slugify from "slugify";
 import { parseBakuDatetimeLocal } from "../common/baku-time";
+import { FixedWindowLimiter } from "../common/fixed-window-limiter";
 import { incrementDailyViews } from "../common/increment-daily-views";
 import { normalizeStoredMediaUrl } from "../common/media-url";
 import { TtlCache } from "../common/ttl-cache";
@@ -40,13 +42,19 @@ export class ArticlesService {
   private readonly listCache = new TtlCache<PublicListResult>(30_000);
   private readonly articleCache = new TtlCache<ArticleDetail>(45_000);
   private readonly relatedCache = new TtlCache<RelatedList>(60_000);
-  private readonly viewThrottle = new Map<string, number>();
-  private readonly viewThrottleMs = 60_000;
+  private readonly readerViewWindow = new FixedWindowLimiter(60_000, 20_000);
+  private readonly ipViewWindow = new FixedWindowLimiter(60_000, 20_000);
+  private readonly maxViewsPerIpPerMinute: number;
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly categoriesService: CategoriesService,
-  ) {}
+    config: ConfigService,
+  ) {
+    this.maxViewsPerIpPerMinute = Number(
+      config.get<string>("VIEW_MAX_PER_IP_PER_MIN", "30"),
+    );
+  }
 
   async listPublic(category?: string, page = 1, limit = 20) {
     const cacheKey = `list:${category ?? "all"}:${page}:${limit}`;
@@ -174,12 +182,16 @@ export class ArticlesService {
     return ordered.map(toArticleListItem);
   }
 
-  async incrementViews(slug: string, clientKey: string) {
-    const throttleKey = `${slug}:${clientKey}`;
-    const now = Date.now();
-    const throttleUntil = this.viewThrottle.get(throttleKey);
+  async incrementViews(slug: string, ip: string, userAgent: string) {
+    const readerKey = `${slug}|${ip}|${userAgent}`;
+    // User-Agent dəyişdirməklə sayğacı şişirtməyin qarşısı: IP üzrə ümumi limit
+    const ipKey = `${slug}|${ip}`;
 
-    if (throttleUntil && now < throttleUntil) {
+    // DB-dən əvvəl sinxron qeyd: paralel sorğular limiti keçə bilməsin
+    if (
+      this.readerViewWindow.hit(readerKey) > 1 ||
+      this.ipViewWindow.hit(ipKey) > this.maxViewsPerIpPerMinute
+    ) {
       return this.getViewCount(slug);
     }
 
@@ -192,14 +204,7 @@ export class ArticlesService {
       throw new NotFoundException("Article not found");
     }
 
-    this.viewThrottle.set(throttleKey, now + this.viewThrottleMs);
     await incrementDailyViews(this.prisma, 1);
-
-    if (this.viewThrottle.size > 8_000) {
-      for (const [key, until] of this.viewThrottle) {
-        if (until <= now) this.viewThrottle.delete(key);
-      }
-    }
 
     return this.getViewCount(slug);
   }
