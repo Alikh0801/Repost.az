@@ -11,6 +11,8 @@ export type ArticleListRow = Pick<
   | "createdAt"
   | "isFeatured"
   | "content"
+  | "viewCount"
+  | "bonusViews"
 >;
 
 /** Kartlar üçün sətirlər: content-dən hər iki dilin `body`-si çıxarılır (siyahıda lazım deyil, ən ağır hissədir). */
@@ -36,6 +38,8 @@ export function queryPublishedListRows(
       a.published_at AS "publishedAt",
       a.created_at AS "createdAt",
       a.is_featured AS "isFeatured",
+      a.view_count AS "viewCount",
+      a.bonus_views AS "bonusViews",
       (a.content #- '{az,body}') #- '{ru,body}' AS content
     FROM articles a
     WHERE a.status = ${ArticleStatus.published}::"ArticleStatus"

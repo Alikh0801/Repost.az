@@ -9,4 +9,5 @@ export type CategoryNewsItem = {
   imageUrl: string;
   imageAlt: string;
   publishedAt: string;
+  viewCount: number;
 };

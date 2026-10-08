@@ -8,7 +8,6 @@ import { PublishSchedulerService } from "./publish-scheduler.service";
 @Module({
   imports: [CategoriesModule],
   controllers: [ArticlesController, AdminArticlesController],
-  // ViewBoostService müvəqqəti söndürülüb: yalnız real oxunuşlar sayılır
   providers: [ArticlesService, PublishSchedulerService],
   exports: [ArticlesService],
 })

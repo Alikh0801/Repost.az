@@ -10,4 +10,5 @@ export type NewsArticle = {
   imageUrl: string;
   imageAlt: string;
   publishedAt: string;
+  viewCount: number;
 };

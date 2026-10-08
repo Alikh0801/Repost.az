@@ -66,6 +66,13 @@ export function searchArticles(
   }>(`/admin/articles/search?${params}`);
 }
 
+export function setArticleBonusViews(id: string, bonusViews: number) {
+  return apiRequest<AdminArticle>(`/admin/articles/${id}/bonus-views`, {
+    method: "PATCH",
+    body: { bonusViews },
+  });
+}
+
 export function deleteArticle(id: string) {
   return apiRequest<{ deleted: boolean }>(`/admin/articles/${id}`, {
     method: "DELETE",

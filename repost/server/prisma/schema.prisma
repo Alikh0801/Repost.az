@@ -72,6 +72,8 @@ model Article {
   coverImageUrl String?        @map("cover_image_url")
   publishedAt   DateTime?      @map("published_at")
   viewCount     Int            @default(0) @map("view_count")
+  /// Admin paneldən əl ilə əlavə olunan oxunuş; saytda viewCount + bonusViews göstərilir
+  bonusViews    Int            @default(0) @map("bonus_views")
   content       Json
   createdById   String?        @map("created_by_id")
   createdBy     User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)

@@ -5,6 +5,7 @@ import { ApiError } from "../../api/client";
 import { categoryLabel, useCategories } from "../../hooks/use-categories";
 import { formatBakuScheduleLabel } from "../../lib/baku-time";
 import type { AdminArticle, AdminArticleSort } from "../../types/article";
+import { ViewsCell } from "./ViewsCell";
 import "./articles.css";
 
 const STATUS_LABEL: Record<AdminArticle["status"], string> = {
@@ -267,7 +268,16 @@ export function ArticlesListPage() {
                     </span>
                   </td>
                     <td>{article.isFeatured ? "Bəli" : "—"}</td>
-                    <td>{article.viewCount.toLocaleString("az-AZ")}</td>
+                    <td>
+                      <ViewsCell
+                        article={article}
+                        onUpdated={(updated) =>
+                          setArticles((prev) =>
+                            prev.map((a) => (a.id === updated.id ? updated : a)),
+                          )
+                        }
+                      />
+                    </td>
                     <td className="admin-table__actions">
                       <Link to={`/articles/${article.id}`} className="btn btn--ghost">
                         Redaktə

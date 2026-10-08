@@ -31,16 +31,6 @@ services:
         value: "1"
       - key: VIEW_MAX_PER_IP_PER_MIN
         value: "30"
-      - key: VIEW_BOOST_ENABLED
-        value: false
-      - key: VIEW_BOOST_WINDOW_HOURS
-        value: "6"
-      - key: VIEW_BOOST_MIN
-        value: "10"
-      - key: VIEW_BOOST_MAX
-        value: "35"
-      - key: VIEW_BOOST_INTERVAL_MS
-        value: "180000"
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY

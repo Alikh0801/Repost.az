@@ -14,6 +14,11 @@ function publicImageUrl(coverImageUrl: string | null): string {
   return normalizeStoredMediaUrl(coverImageUrl) ?? "";
 }
 
+/** Saytda göstərilən say: real oxunuşlar + admin paneldən əlavə olunanlar. */
+function publicViewCount(article: Pick<Article, "viewCount" | "bonusViews">) {
+  return article.viewCount + article.bonusViews;
+}
+
 function localeSlice(content: ArticleContent, locale: AppLocale) {
   return content[locale];
 }
@@ -28,6 +33,7 @@ export function toArticleListItem(article: ArticleListRow) {
     imageUrl: publicImageUrl(article.coverImageUrl),
     publishedAt:
       article.publishedAt?.toISOString() ?? article.createdAt.toISOString(),
+    viewCount: publicViewCount(article),
     isFeatured: article.isFeatured,
     locales: {
       az: {
@@ -54,6 +60,7 @@ export function toArticleDetail(article: ArticleRow) {
     imageUrl: publicImageUrl(article.coverImageUrl),
     publishedAt:
       article.publishedAt?.toISOString() ?? article.createdAt.toISOString(),
+    viewCount: publicViewCount(article),
     isFeatured: article.isFeatured,
     locales: {
       az: localeSlice(content, "az"),
@@ -75,6 +82,7 @@ export function toAdminArticle(article: ArticleRow) {
     coverImageUrl: publicImageUrl(article.coverImageUrl) || null,
     publishedAt: article.publishedAt?.toISOString() ?? null,
     viewCount: article.viewCount,
+    bonusViews: article.bonusViews,
     createdAt: article.createdAt.toISOString(),
     updatedAt: article.updatedAt.toISOString(),
     translations: contentToTranslations(content),

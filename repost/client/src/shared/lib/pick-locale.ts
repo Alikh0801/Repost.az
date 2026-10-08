@@ -38,6 +38,7 @@ export function pickListItem(
     imageUrl: resolveMediaUrl(dto.imageUrl) || PLACEHOLDER_IMAGE,
     imageAlt: text.imageAlt,
     publishedAt: dto.publishedAt,
+    viewCount: dto.viewCount,
   };
 }
 
@@ -73,5 +74,6 @@ export function pickArticleDetail(
     imageUrl: resolveMediaUrl(dto.imageUrl) || PLACEHOLDER_IMAGE,
     imageAlt: text.imageAlt,
     publishedAt: dto.publishedAt,
+    viewCount: dto.viewCount,
   };
 }

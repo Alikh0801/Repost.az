@@ -18,6 +18,7 @@ import { JwtPayload } from "../auth/jwt.strategy";
 import { ArticlesService } from "./articles.service";
 import { AdminListArticlesQuery } from "./dto/admin-list-articles.query";
 import { CreateArticleDto } from "./dto/create-article.dto";
+import { SetBonusViewsDto } from "./dto/set-bonus-views.dto";
 import { AdminSearchArticlesQuery } from "./dto/search-articles.query";
 import { UpdateArticleDto } from "./dto/update-article.dto";
 
@@ -58,6 +59,11 @@ export class AdminArticlesController {
   @Patch(":id")
   update(@Param("id") id: string, @Body() dto: UpdateArticleDto) {
     return this.articlesService.update(id, dto);
+  }
+
+  @Patch(":id/bonus-views")
+  setBonusViews(@Param("id") id: string, @Body() dto: SetBonusViewsDto) {
+    return this.articlesService.setBonusViews(id, dto.bonusViews);
   }
 
   @Delete(":id")

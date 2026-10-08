@@ -431,6 +431,26 @@ export class ArticlesService {
     return this.getAdmin(id);
   }
 
+  async setBonusViews(id: string, bonusViews: number) {
+    try {
+      await this.prisma.article.update({
+        where: { id },
+        data: { bonusViews },
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === "P2025"
+      ) {
+        throw new NotFoundException("Article not found");
+      }
+      throw error;
+    }
+
+    this.clearPublicCaches();
+    return this.getAdmin(id);
+  }
+
   async remove(id: string) {
     await this.getAdmin(id);
     await this.prisma.article.delete({ where: { id } });

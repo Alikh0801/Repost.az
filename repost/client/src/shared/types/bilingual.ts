@@ -20,6 +20,7 @@ export type BilingualListItemDto = {
   category: CatalogId;
   imageUrl: string;
   publishedAt: string;
+  viewCount: number;
   isFeatured?: boolean;
   locales: ArticleLocales;
 };
@@ -30,6 +31,7 @@ export type BilingualArticleDto = {
   category: CatalogId;
   imageUrl: string;
   publishedAt: string;
+  viewCount: number;
   isFeatured?: boolean;
   locales: ArticleDetailLocales;
 };

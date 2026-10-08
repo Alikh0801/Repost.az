@@ -27,7 +27,10 @@ export type AdminArticle = {
   featuredOrder: number | null;
   coverImageUrl: string | null;
   publishedAt: string | null;
+  /** Real oxucular */
   viewCount: number;
+  /** Admin paneldən əl ilə əlavə olunan oxunuş */
+  bonusViews?: number;
   createdAt: string;
   updatedAt: string;
   translations: ArticleTranslation[];

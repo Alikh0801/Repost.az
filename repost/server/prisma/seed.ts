@@ -81,7 +81,7 @@ async function main() {
       coverImageUrl:
         "https://images.unsplash.com/photo-1541873676-a18131494186?auto=format&fit=crop&w=1200&q=80",
       publishedAt: new Date("2026-05-23T11:20:00"),
-      viewCount: 18420,
+      bonusViews: 420,
       content: sampleContent,
     },
   });
