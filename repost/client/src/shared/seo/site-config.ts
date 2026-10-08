@@ -1,6 +1,6 @@
-/** Saytın ictimai URL-i (sonunda / olmadan). Production-da VITE_SITE_URL təyin edin. */
+/** Saytın ictimai URL-i (sonunda / olmadan). VITE_SITE_URL təyin olunmayıbsa, saytın açıldığı ünvan. */
 export const SITE_URL = (
-  import.meta.env.VITE_SITE_URL ?? "http://localhost:5173"
+  import.meta.env.VITE_SITE_URL ?? window.location.origin
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Repost.az";

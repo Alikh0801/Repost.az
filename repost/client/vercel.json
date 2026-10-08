@@ -23,6 +23,17 @@
   ],
   "rewrites": [
     {
+      "source": "/article/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|TelegramBot|WhatsApp|LinkedInBot|Slackbot|Discordbot|vkShare|Viber|SkypeUriPreview|Pinterest|redditbot|Embedly).*"
+        }
+      ],
+      "destination": "https://repost-api-cv3y.onrender.com/api/v1/share/article/:slug"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://repost-api-cv3y.onrender.com/api/:path*"
     },
