@@ -16,7 +16,6 @@ export const ru: AppMessages = {
     ariaFooter: "Нижний колонтитул",
     rightsLine: "Все права защищены.",
     citationLine: "При использовании материалов ссылка на источник обязательна.",
-    developedBy: "Developed by",
   },
   hero: {
     ariaRegion: "Главные новости",

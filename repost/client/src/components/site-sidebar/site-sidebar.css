@@ -136,36 +136,6 @@
   opacity: 0.55;
 }
 
-.site-sidebar__footer-credit {
-  margin: 0.35rem 0 0;
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.site-sidebar__footer-credit > span {
-  opacity: 0.58;
-}
-
-.site-sidebar__footer-credit-link {
-  display: inline-block;
-  vertical-align: baseline;
-  margin-left: 0.15rem;
-  color: #fff;
-  text-decoration: none;
-  border-bottom: 1px solid rgb(255 255 255 / 0.45);
-  transform-origin: center;
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.site-sidebar__footer-credit-link:hover {
-  transform: scale(1.1);
-  border-bottom-color: var(--accent);
-}
-
 .site-sidebar__pills {
   display: flex;
   gap: 0.5rem;

@@ -265,17 +265,6 @@ export function SiteSidebar() {
         <p className="site-sidebar__footer-line site-sidebar__footer-line--muted">
           {t("footer.citationLine")}
         </p>
-        <p className="site-sidebar__footer-credit">
-          <span>{t("footer.developedBy")} </span>
-          <a
-            className="site-sidebar__footer-credit-link"
-            href="https://alidevs.me"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            alidevs.me
-          </a>
-        </p>
       </footer>
     </aside>
   );

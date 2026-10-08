@@ -15,7 +15,6 @@ export type AppMessages = {
     ariaFooter: string;
     rightsLine: string;
     citationLine: string;
-    developedBy: string;
   };
   hero: {
     ariaRegion: string;

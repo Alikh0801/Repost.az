@@ -16,7 +16,6 @@ export const az: AppMessages = {
     ariaFooter: "Altbənd məlumatları",
     rightsLine: "Bütün hüquqlar qorunur.",
     citationLine: "Məlumatdan istifadə zamanı mənbəyə istinad mütləqdir.",
-    developedBy: "Developed by",
   },
   hero: {
     ariaRegion: "Əsas xəbərlər",
