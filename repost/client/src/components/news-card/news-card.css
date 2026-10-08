@@ -100,30 +100,6 @@
   color: var(--main-text-muted);
 }
 
-.news-card__meta-sep {
-  opacity: 0.45;
-}
-
-.news-card__views {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  color: var(--accent);
-  opacity: 1;
-  text-transform: none;
-  letter-spacing: 0.02em;
-}
-
-.news-card__views-icon {
-  width: 0.9rem;
-  height: 0.9rem;
-  flex-shrink: 0;
-}
-
-.news-card__views-count {
-  font-variant-numeric: tabular-nums;
-}
-
 .news-card__title {
   margin: 0;
   /* Bütün kartlarda eyni başlıq hündürlüyü (3 sətir) */

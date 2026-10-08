@@ -32,7 +32,6 @@ export const az: AppMessages = {
   },
   news: {
     today: "Bugün",
-    views: "oxunuş",
     latestSectionTitle: "Ən son xəbərlər",
     paginationPrev: "Əvvəl",
     paginationNext: "Növbəti",

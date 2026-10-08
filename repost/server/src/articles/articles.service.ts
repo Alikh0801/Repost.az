@@ -182,7 +182,11 @@ export class ArticlesService {
     return ordered.map(toArticleListItem);
   }
 
-  async incrementViews(slug: string, ip: string, userAgent: string) {
+  async incrementViews(
+    slug: string,
+    ip: string,
+    userAgent: string,
+  ): Promise<void> {
     const readerKey = `${slug}|${ip}|${userAgent}`;
     // User-Agent dəyişdirməklə sayğacı şişirtməyin qarşısı: IP üzrə ümumi limit
     const ipKey = `${slug}|${ip}`;
@@ -192,7 +196,7 @@ export class ArticlesService {
       this.readerViewWindow.hit(readerKey) > 1 ||
       this.ipViewWindow.hit(ipKey) > this.maxViewsPerIpPerMinute
     ) {
-      return this.getViewCount(slug);
+      return;
     }
 
     const result = await this.prisma.article.updateMany({
@@ -205,19 +209,6 @@ export class ArticlesService {
     }
 
     await incrementDailyViews(this.prisma, 1);
-
-    return this.getViewCount(slug);
-  }
-
-  async getViewCount(slug: string) {
-    const article = await this.prisma.article.findFirst({
-      where: { slug, status: ArticleStatus.published },
-      select: { viewCount: true },
-    });
-    if (!article) {
-      throw new NotFoundException("Article not found");
-    }
-    return { viewCount: article.viewCount };
   }
 
   private clearPublicCaches() {

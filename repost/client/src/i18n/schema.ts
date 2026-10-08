@@ -31,7 +31,6 @@ export type AppMessages = {
   };
   news: {
     today: string;
-    views: string;
     latestSectionTitle: string;
     paginationPrev: string;
     paginationNext: string;

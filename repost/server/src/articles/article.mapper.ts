@@ -27,7 +27,6 @@ export function toArticleListItem(article: ArticleRow) {
     imageUrl: publicImageUrl(article.coverImageUrl),
     publishedAt:
       article.publishedAt?.toISOString() ?? article.createdAt.toISOString(),
-    viewCount: article.viewCount,
     isFeatured: article.isFeatured,
     locales: {
       az: {
@@ -54,7 +53,6 @@ export function toArticleDetail(article: ArticleRow) {
     imageUrl: publicImageUrl(article.coverImageUrl),
     publishedAt:
       article.publishedAt?.toISOString() ?? article.createdAt.toISOString(),
-    viewCount: article.viewCount,
     isFeatured: article.isFeatured,
     locales: {
       az: localeSlice(content, "az"),

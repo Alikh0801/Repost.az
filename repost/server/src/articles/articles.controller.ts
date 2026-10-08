@@ -1,6 +1,7 @@
 import {
   Controller,
   Get,
+  HttpCode,
   Param,
   Post,
   Query,
@@ -56,14 +57,13 @@ export class ArticlesController {
 
   @Post(":slug/views")
   @NoStore()
-  incrementViews(@Param("slug") slug: string, @Req() req: Request) {
+  @HttpCode(204)
+  async incrementViews(@Param("slug") slug: string, @Req() req: Request) {
     const userAgent = req.get("user-agent")?.trim() ?? "";
-    if (!userAgent || NON_READER_UA.test(userAgent)) {
-      return this.articlesService.getViewCount(slug);
-    }
+    if (!userAgent || NON_READER_UA.test(userAgent)) return;
 
     const ip = req.ip || req.socket.remoteAddress || "unknown";
-    return this.articlesService.incrementViews(slug, ip, userAgent);
+    await this.articlesService.incrementViews(slug, ip, userAgent);
   }
 
   @Get(":slug")

@@ -32,7 +32,6 @@ export const ru: AppMessages = {
   },
   news: {
     today: "Сегодня",
-    views: "просмотров",
     latestSectionTitle: "Последние новости",
     paginationPrev: "Назад",
     paginationNext: "Далее",

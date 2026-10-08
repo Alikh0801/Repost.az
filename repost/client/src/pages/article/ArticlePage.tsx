@@ -9,7 +9,6 @@ import { useI18n } from "../../i18n";
 import { useArticle } from "../../shared/hooks/use-article";
 import { articlePath } from "../../shared/lib/article-path";
 import { formatNewsPublished } from "../../shared/lib/format-news-published";
-import { formatViewCount } from "../../shared/lib/format-view-count";
 import { ArticleJsonLd } from "../../shared/seo/ArticleJsonLd";
 import { PageMeta } from "../../shared/seo/PageMeta";
 import { SITE_NAME } from "../../shared/seo/site-config";
@@ -78,7 +77,6 @@ export function ArticlePage() {
     t("news.today"),
     now,
   );
-  const viewsLabel = formatViewCount(article.viewCount, locale);
 
   const metaTitle = `${article.title} | ${SITE_NAME}`;
   const metaDescription = truncateMetaDescription(article.summary);
@@ -107,12 +105,6 @@ export function ArticlePage() {
             </span>
             <h1 className="article-detail__title">{article.title}</h1>
             <p className="article-detail__meta">
-              <span className="article-detail__views">
-                {viewsLabel} {t("news.views")}
-              </span>
-              <span className="article-detail__meta-sep" aria-hidden>
-                ·
-              </span>
               <time dateTime={article.publishedAt}>{publishedLabel}</time>
             </p>
           </header>

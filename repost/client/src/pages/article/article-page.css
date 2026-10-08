@@ -90,14 +90,6 @@
   color: var(--main-text-muted);
 }
 
-.article-detail__views {
-  color: var(--accent);
-}
-
-.article-detail__meta-sep {
-  opacity: 0.45;
-}
-
 .article-detail__figure {
   margin: 0 0 1.25rem;
   width: 100%;
