@@ -1,17 +1,11 @@
-import { useLayoutEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
-import { useCatalog } from "../../app/context/catalog-context";
+import { categoryHomePath } from "../../app/context/use-catalog";
 import { mapLegacyWordPressCategoryId } from "../../shared/lib/legacy-category-map";
+import { HOME_VIEW_ID } from "../../shared/types/catalog";
 
 /** Köhnə `/category/:id` və `/category/:id/pg/:page` URL-ləri */
 export function LegacyCategoryRedirect() {
   const { legacyId } = useParams<{ legacyId: string }>();
-  const { setActiveView } = useCatalog();
   const category = mapLegacyWordPressCategoryId(legacyId);
-
-  useLayoutEffect(() => {
-    if (category) setActiveView(category);
-  }, [category, setActiveView]);
-
-  return <Navigate to="/" replace />;
+  return <Navigate to={categoryHomePath(category ?? HOME_VIEW_ID)} replace />;
 }

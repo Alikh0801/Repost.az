@@ -17,12 +17,11 @@ export function SearchPage() {
   const qParam = searchParams.get("q") ?? "";
   const pageParam = Math.max(1, Number(searchParams.get("page")) || 1);
 
-  const [draft, setDraft] = useState(qParam);
+  // Qaralama URL-dəki sorğuya bağlıdır: q dəyişəndə input yeni dəyəri göstərir
+  const [draftState, setDraftState] = useState({ q: qParam, value: qParam });
+  const draft = draftState.q === qParam ? draftState.value : qParam;
+  const setDraft = (value: string) => setDraftState({ q: qParam, value });
   const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    setDraft(qParam);
-  }, [qParam]);
 
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -46,6 +45,8 @@ export function SearchPage() {
     event.preventDefault();
     const next = draft.trim();
     if (next.length < 2) return;
+    // Göndərilmiş qaralama yaddaşda qalmasın: geri qayıdanda köhnə sorğu öz dəyərini göstərsin
+    setDraftState({ q: next, value: next });
     const params = new URLSearchParams({ q: next });
     setSearchParams(params);
   }

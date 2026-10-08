@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useCatalog } from "../../app/context/catalog-context";
+import { useCatalog } from "../../app/context/use-catalog";
 import { useI18n } from "../../i18n";
 import { useNewsFeed } from "../../shared/hooks/use-news-feed";
 import { HOME_VIEW_ID } from "../../shared/types/catalog";

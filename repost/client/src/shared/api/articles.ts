@@ -44,10 +44,6 @@ export function searchArticles(q: string, page = 1, limit = 24) {
   );
 }
 
-export function fetchCategoryNews(category: CatalogId, limit = 50) {
-  return fetchRecentNews(limit, category);
-}
-
 export function fetchArticleBySlug(slug: string) {
   const encoded = encodeURIComponent(slug);
   return apiGet<BilingualArticleDto>(`/articles/${encoded}`);

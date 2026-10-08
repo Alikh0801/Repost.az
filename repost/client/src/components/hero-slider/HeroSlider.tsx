@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { useCatalog } from "../../app/context/catalog-context";
+import { useCatalog } from "../../app/context/use-catalog";
 import { useI18n } from "../../i18n";
 import { useHeroNews } from "../../shared/hooks/use-hero-news";
 import { articlePath } from "../../shared/lib/article-path";
@@ -35,7 +35,9 @@ export function HeroSlider() {
   const { locale, t } = useI18n();
   const { activeView, categoryLabel } = useCatalog();
   const { items: slides, loading } = useHeroNews(activeView);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // İndeks slayd siyahısına bağlıdır: dil/rubrika dəyişib yeni siyahı gələndə 0-dan başlayır
+  const [indexState, setIndexState] = useState({ slides, index: 0 });
+  const activeIndex = indexState.slides === slides ? indexState.index : 0;
   const [isPaused, setIsPaused] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(0);
   const regionRef = useRef<HTMLElement>(null);
@@ -48,25 +50,25 @@ export function HeroSlider() {
     (index: number) => {
       if (slideCount === 0) return;
       const next = ((index % slideCount) + slideCount) % slideCount;
-      setActiveIndex(next);
+      setIndexState({ slides, index: next });
     },
-    [slideCount],
+    [slideCount, slides],
   );
 
   const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
   const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
 
   useEffect(() => {
-    setActiveIndex(0);
-  }, [locale, slides, activeView]);
-
-  useEffect(() => {
     if (slideCount <= 1 || isPaused) return;
     const id = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slideCount);
+      setIndexState((current) => ({
+        slides,
+        index:
+          ((current.slides === slides ? current.index : 0) + 1) % slideCount,
+      }));
     }, AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [isPaused, slideCount]);
+  }, [isPaused, slideCount, slides]);
 
   useEffect(() => {
     const node = viewportRef.current;
@@ -208,7 +210,7 @@ export function HeroSlider() {
                 className="hero-slider__image"
                 src={slide.imageUrl}
                 alt={slide.imageAlt}
-                loading="eager"
+                loading={index === 0 || Math.abs(index - activeIndex) <= 1 ? "eager" : "lazy"}
                 decoding="async"
               />
               <div className="hero-slider__overlay" aria-hidden />

@@ -1,48 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useI18n } from "../../i18n";
 import { fetchFeaturedNewsByCategory } from "../api/articles";
 import { pickFeaturedItem } from "../lib/pick-locale";
-import type { BilingualListItemDto } from "../types/bilingual";
-import { HOME_VIEW_ID, type CatalogId, type NavViewId } from "../types/catalog";
+import { HOME_VIEW_ID, type NavViewId } from "../types/catalog";
 import type { FeaturedNewsItem } from "../types/featured-news-item";
+import { useApiResource } from "./use-api-resource";
 
 /** Hero: yalnız admin “Hero” (isFeatured). Ana səhifə: bütün rubrikalar; rubrika tabı: həmin category. */
 export function useHeroNews(view: NavViewId) {
   const { locale } = useI18n();
-  const [raw, setRaw] = useState<BilingualListItemDto[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    setError(null);
-
-    const category =
-      view === HOME_VIEW_ID ? undefined : (view as CatalogId);
-
-    fetchFeaturedNewsByCategory(category)
-      .then((items) => {
-        if (!cancelled) setRaw(items);
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setRaw([]);
-          setError(err instanceof Error ? err.message : "Xəta");
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [view]);
+  const { data, loading, error } = useApiResource(view, () =>
+    fetchFeaturedNewsByCategory(view === HOME_VIEW_ID ? undefined : view),
+  );
 
   const items = useMemo<FeaturedNewsItem[]>(
-    () => raw.map((item) => pickFeaturedItem(item, locale)),
-    [raw, locale],
+    () => (data ?? []).map((item) => pickFeaturedItem(item, locale)),
+    [data, locale],
   );
 
   return { items, loading, error };

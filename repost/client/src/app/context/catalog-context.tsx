@@ -1,34 +1,34 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useI18n } from "../../i18n";
 import { fetchPublicCategories } from "../../shared/api/categories";
 import {
-  DEFAULT_NAV_VIEW,
   FALLBACK_CATALOG,
+  HOME_VIEW_ID,
   categoryLabelForLocale,
   type CatalogId,
   type NavViewId,
 } from "../../shared/types/catalog";
-
-type CatalogContextValue = {
-  activeView: NavViewId;
-  setActiveView: (id: NavViewId) => void;
-  catalog: readonly { id: CatalogId; labelAz: string; labelRu: string }[];
-  categoryLabel: (slug: CatalogId) => string;
-};
-
-const CatalogContext = createContext<CatalogContextValue | null>(null);
+import {
+  CATEGORY_QUERY_PARAM,
+  CatalogContext,
+  categoryHomePath,
+} from "./use-catalog";
 
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const { locale } = useI18n();
-  const [activeView, setActiveView] = useState<NavViewId>(DEFAULT_NAV_VIEW);
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [catalog, setCatalog] = useState(FALLBACK_CATALOG);
+
+  // Seçilmiş rubrika URL-dədir: linklə paylaşıla bilir, geri düyməsi və yeniləmə onu saxlayır
+  const activeView: NavViewId =
+    searchParams.get(CATEGORY_QUERY_PARAM) || HOME_VIEW_ID;
+
+  const setActiveView = useCallback(
+    (view: NavViewId) => navigate(categoryHomePath(view)),
+    [navigate],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -59,18 +59,10 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       categoryLabel: (slug: CatalogId) =>
         categoryLabelForLocale(catalog, slug, locale),
     }),
-    [activeView, catalog, locale],
+    [activeView, setActiveView, catalog, locale],
   );
 
   return (
     <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>
   );
-}
-
-export function useCatalog(): CatalogContextValue {
-  const ctx = useContext(CatalogContext);
-  if (!ctx) {
-    throw new Error("useCatalog must be used within CatalogProvider");
-  }
-  return ctx;
 }

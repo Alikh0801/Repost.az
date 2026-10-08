@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { useCatalog } from "../../app/context/catalog-context";
+import { useCatalog } from "../../app/context/use-catalog";
 import { useI18n } from "../../i18n";
 import type { CategoryNewsItem } from "../../shared/types/category-news-item";
 import { articlePath } from "../../shared/lib/article-path";
@@ -44,7 +44,7 @@ export function NewsCard({ article, now }: NewsCardProps) {
           className="news-card__image"
           src={article.imageUrl}
           alt={article.imageAlt}
-          loading="eager"
+          loading="lazy"
           decoding="async"
         />
       </Link>

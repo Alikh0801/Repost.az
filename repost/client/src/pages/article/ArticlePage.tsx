@@ -4,7 +4,7 @@ import { ArticleBody } from "../../components/article-body/ArticleBody";
 import { PageContainer } from "../../components/page-container/PageContainer";
 import { RelatedNewsSection } from "../../components/related-news-section/RelatedNewsSection";
 import { SiteNavbar } from "../../components/site-navbar/SiteNavbar";
-import { useCatalog } from "../../app/context/catalog-context";
+import { useCatalog } from "../../app/context/use-catalog";
 import { useI18n } from "../../i18n";
 import { useArticle } from "../../shared/hooks/use-article";
 import { articlePath } from "../../shared/lib/article-path";

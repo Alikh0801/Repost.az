@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
-import { useCatalog } from "../../app/context/catalog-context";
 import { useI18n } from "../../i18n";
 import { useSocialLinks } from "../../shared/hooks/use-social-links";
-import { HOME_VIEW_ID } from "../../shared/types/catalog";
 import { useTheme } from "../../theme";
 import "./site-sidebar.css";
 
@@ -109,7 +107,6 @@ function FlagRuIcon({ className }: { className?: string }) {
 export function SiteSidebar() {
   const { locale, setLocale, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
-  const { setActiveView } = useCatalog();
   const { links: socialLinks } = useSocialLinks();
   const isDark = theme === "dark";
 
@@ -118,10 +115,6 @@ export function SiteSidebar() {
     Boolean(socialLinks.facebookUrl) ||
     Boolean(socialLinks.telegramUrl);
 
-  const goHome = () => {
-    setActiveView(HOME_VIEW_ID);
-  };
-
   return (
     <aside className="site-sidebar" aria-label={t("sidebar.ariaNav")}>
       <header className="site-sidebar__brand">
@@ -129,9 +122,6 @@ export function SiteSidebar() {
           to="/"
           className="site-sidebar__brand-link"
           aria-label={t("nav.home")}
-          onClick={() => {
-            goHome();
-          }}
         >
           <span className="site-sidebar__brand-title">
             <span className="site-sidebar__logo-full">

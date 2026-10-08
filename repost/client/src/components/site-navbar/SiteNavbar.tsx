@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useCatalog } from "../../app/context/catalog-context";
+import { useCatalog } from "../../app/context/use-catalog";
 import { useI18n } from "../../i18n";
 import {
   HOME_VIEW_ID,
@@ -21,11 +21,7 @@ export function SiteNavbar() {
 
   const selectCategory = (id: CatalogId) => {
     // Home link göstərilmir; eyni rubrika yenidən kliklənsə home rejiminə qayıtsın.
-    const next = activeView === id ? HOME_VIEW_ID : id;
-    setActiveView(next);
-    if (pathname !== "/") {
-      navigate("/");
-    }
+    setActiveView(activeView === id ? HOME_VIEW_ID : id);
   };
 
   useEffect(() => {
@@ -43,16 +39,16 @@ export function SiteNavbar() {
 
   const dateLabel = useMemo(() => formatNavbarDate(now, locale), [now, locale]);
 
-  const [searchDraft, setSearchDraft] = useState("");
-
-  useEffect(() => {
-    setSearchDraft("");
-  }, [pathname]);
+  // Qaralama səhifəyə bağlıdır: başqa səhifəyə keçəndə avtomatik boşalır
+  const [draftState, setDraftState] = useState({ pathname, value: "" });
+  const searchDraft = draftState.pathname === pathname ? draftState.value : "";
+  const setSearchDraft = (value: string) => setDraftState({ pathname, value });
 
   function submitNavbarSearch(event: FormEvent) {
     event.preventDefault();
     const q = searchDraft.trim();
     if (q.length < 2) return;
+    setSearchDraft("");
     navigate(`/search?q=${encodeURIComponent(q)}`);
   }
 
