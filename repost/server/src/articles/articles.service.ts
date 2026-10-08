@@ -372,7 +372,6 @@ export class ArticlesService {
     const publishedAt = this.resolvePublishedAtForUpdate(
       status,
       publishNow,
-      existing.status,
       existing.publishedAt,
       dto.scheduledPublishAt,
     );
@@ -463,7 +462,6 @@ export class ArticlesService {
   private resolvePublishedAtForUpdate(
     status: ArticleStatus,
     publishNow: boolean,
-    previousStatus: ArticleStatus,
     existingPublishedAt: Date | null,
     scheduledPublishAt?: string,
   ): Date | null {
@@ -481,11 +479,8 @@ export class ArticlesService {
 
     if (status === ArticleStatus.published) {
       if (publishNow) return new Date();
-      if (
-        previousStatus === ArticleStatus.scheduled &&
-        existingPublishedAt &&
-        existingPublishedAt.getTime() > Date.now()
-      ) {
+      // Gələcək tarix (əvvəl planlaşdırılıb sonra qaralama/arxivə keçirilmiş xəbər) dərc anında indiyə çəkilir
+      if (existingPublishedAt && existingPublishedAt.getTime() > Date.now()) {
         return new Date();
       }
       return existingPublishedAt ?? new Date();
