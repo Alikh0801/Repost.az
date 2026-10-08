@@ -6,6 +6,7 @@ import {
   contentToTranslations,
   parseArticleContent,
 } from "./article-content";
+import type { ArticleListRow } from "./article-list-query";
 
 type ArticleRow = Article;
 
@@ -17,7 +18,7 @@ function localeSlice(content: ArticleContent, locale: AppLocale) {
   return content[locale];
 }
 
-export function toArticleListItem(article: ArticleRow) {
+export function toArticleListItem(article: ArticleListRow) {
   const content = parseArticleContent(article.content);
 
   return {
@@ -78,12 +79,4 @@ export function toAdminArticle(article: ArticleRow) {
     updatedAt: article.updatedAt.toISOString(),
     translations: contentToTranslations(content),
   };
-}
-
-/** Köhnə API uyğunluğu — locale seçimi client-də edilir */
-export function pickLocaleFields<T extends { title: string; summary: string; imageAlt: string }>(
-  locales: { az: T; ru: T },
-  locale: AppLocale,
-): T {
-  return locales[locale];
 }

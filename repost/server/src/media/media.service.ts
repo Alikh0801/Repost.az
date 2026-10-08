@@ -38,12 +38,10 @@ export class MediaService {
     const mimeFromExt = mimeFromExtension(extFromName);
     const reportedMime = file.mimetype?.toLowerCase() ?? "";
 
-    let extension: string | undefined;
     let mime: string | undefined;
 
     if (detected) {
       mime = detected.mime;
-      extension = detected.extension;
     } else if (
       mimeFromExt &&
       (reportedMime === mimeFromExt ||
@@ -51,13 +49,13 @@ export class MediaService {
         reportedMime === "")
     ) {
       mime = mimeFromExt;
-      extension = extFromName;
     } else if (MIME_TO_EXT[reportedMime]) {
       mime = reportedMime;
-      extension = extFromName || MIME_TO_EXT[reportedMime];
     }
 
-    if (!mime || !extension || !MIME_TO_EXT[mime]) {
+    // Uzantı yalnız MIME-dan: fayl adındakı (məs. .html) uzantı diskə yazılmasın
+    const extension = mime ? MIME_TO_EXT[mime] : undefined;
+    if (!mime || !extension) {
       throw new BadRequestException(
         "Dəstəklənən formatlar: JPEG, PNG, WEBP, GIF",
       );

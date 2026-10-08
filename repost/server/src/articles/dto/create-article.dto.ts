@@ -44,7 +44,7 @@ export class CreateArticleDto {
   @ApiPropertyOptional()
   @IsOptional()
   @IsInt()
-  featuredOrder?: number;
+  featuredOrder?: number | null;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -52,7 +52,7 @@ export class CreateArticleDto {
     typeof value === "string" && value.trim() === "" ? undefined : value,
   )
   @IsString()
-  coverImageUrl?: string;
+  coverImageUrl?: string | null;
 
   /** Yalnız update üçün: true olarsa dərc vaxtını indi et. */
   @ApiPropertyOptional({ default: false })

@@ -19,6 +19,11 @@ function normalizeQuery(q: string): string {
   return q.trim().replace(/\s+/g, " ");
 }
 
+/** ILIKE-də istifadəçinin `%`, `_` və `\` simvolları hərfi axtarılsın (Postgres default escape: `\`). */
+function escapeLike(term: string): string {
+  return term.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+}
+
 export async function searchArticles(
   prisma: PrismaService,
   options: ArticleSearchOptions,
@@ -31,7 +36,7 @@ export async function searchArticles(
     return { articles: [], total: 0, page, limit };
   }
 
-  const pattern = `%${term}%`;
+  const pattern = `%${escapeLike(term)}%`;
   const status = options.status ?? ArticleStatus.published;
   const skip = (page - 1) * limit;
 
@@ -92,7 +97,7 @@ export async function searchArticlesAdmin(
     return { articles: [], total: 0, page, limit };
   }
 
-  const pattern = `%${term}%`;
+  const pattern = `%${escapeLike(term)}%`;
   const skip = (page - 1) * limit;
 
   const textMatch = Prisma.sql`(

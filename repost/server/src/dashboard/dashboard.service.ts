@@ -1,17 +1,12 @@
 import { Injectable } from "@nestjs/common";
+import {
+  addCalendarDays as addDays,
+  bakuCalendarDay,
+  bakuDayStartInstant,
+} from "../common/baku-time";
 import { PrismaService } from "../prisma/prisma.service";
 
 const DAY_LABELS = ["B.e", "Ç.a", "Çər", "C.a", "Cüm", "Şnb", "Baz"] as const;
-
-function startOfDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function addDays(date: Date, days: number): Date {
-  const next = new Date(date);
-  next.setDate(next.getDate() + days);
-  return startOfDay(next);
-}
 
 function pctChange(current: number, previous: number): number {
   if (previous <= 0) return current > 0 ? 100 : 0;
@@ -28,9 +23,9 @@ export class DashboardService {
 
   async getStats() {
     const now = new Date();
-    const today = startOfDay(now);
+    const today = bakuCalendarDay(now);
     const yesterday = addDays(today, -1);
-    const weekStart = addDays(today, -((today.getDay() + 6) % 7));
+    const weekStart = addDays(today, -((today.getUTCDay() + 6) % 7));
     const lastWeekStart = addDays(weekStart, -7);
 
     const [
@@ -49,13 +44,16 @@ export class DashboardService {
       this.prisma.article.count({
         where: {
           status: "published",
-          publishedAt: { gte: weekStart, lte: now },
+          publishedAt: { gte: bakuDayStartInstant(weekStart), lte: now },
         },
       }),
       this.prisma.article.count({
         where: {
           status: "published",
-          publishedAt: { gte: lastWeekStart, lt: weekStart },
+          publishedAt: {
+            gte: bakuDayStartInstant(lastWeekStart),
+            lt: bakuDayStartInstant(weekStart),
+          },
         },
       }),
       this.prisma.dailyViewStat.findMany({
@@ -67,7 +65,7 @@ export class DashboardService {
     ]);
 
     const statMap = new Map(
-      dailyStats.map((row) => [startOfDay(row.date).getTime(), row.views]),
+      dailyStats.map((row) => [row.date.getTime(), row.views]),
     );
 
     const thisWeekViews: number[] = [];

@@ -31,16 +31,13 @@ export class SettingsService {
     };
   }
 
-  private async getOrCreate() {
-    return this.prisma.siteSettings.upsert({
-      where: { id: SETTINGS_ID },
-      create: { id: SETTINGS_ID },
-      update: {},
-    });
-  }
-
   async getSocialLinks(): Promise<SocialLinksDto> {
-    const row = await this.getOrCreate();
+    const row = await this.prisma.siteSettings.findUnique({
+      where: { id: SETTINGS_ID },
+    });
+    if (!row) {
+      return { instagramUrl: null, facebookUrl: null, telegramUrl: null };
+    }
     return this.toDto(row);
   }
 

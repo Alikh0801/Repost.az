@@ -58,19 +58,22 @@ async function bootstrap() {
     },
   });
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle("RePost.az API")
-    .setDescription("Public and admin endpoints for RePost.az")
-    .setVersion("1.0")
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup("docs", app, document);
+  const swaggerEnabled = process.env.NODE_ENV !== "production";
+  if (swaggerEnabled) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle("RePost.az API")
+      .setDescription("Public and admin endpoints for RePost.az")
+      .setVersion("1.0")
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup("docs", app, document);
+  }
 
   await app.listen(port, "0.0.0.0");
   console.log(`API listening on port ${port}`);
   console.log(`Health: /api/v1/health`);
-  console.log(`Swagger: /docs`);
+  if (swaggerEnabled) console.log(`Swagger: /docs`);
 }
 
 void bootstrap();

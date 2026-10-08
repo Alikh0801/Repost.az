@@ -30,6 +30,9 @@ import {
   searchArticles,
   searchArticlesAdmin,
 } from "./article-search";
+import { queryPublishedListRows } from "./article-list-query";
+
+const LATEST_FIRST = Prisma.sql`a.published_at DESC, a.created_at DESC`;
 
 type PublicListResult = Awaited<ReturnType<ArticlesService["listPublicUncached"]>>;
 type FeaturedList = Awaited<ReturnType<ArticlesService["listFeaturedUncached"]>>;
@@ -78,11 +81,11 @@ export class ArticlesService {
 
     const [total, articles] = await Promise.all([
       this.prisma.article.count({ where }),
-      this.prisma.article.findMany({
-        where,
-        orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-        skip: (page - 1) * limit,
-        take: limit,
+      queryPublishedListRows(this.prisma, {
+        where: category ? Prisma.sql`a.category_slug = ${category}` : undefined,
+        orderBy: LATEST_FIRST,
+        limit,
+        offset: (page - 1) * limit,
       }),
     ]);
 
@@ -107,14 +110,12 @@ export class ArticlesService {
 
   private async listFeaturedUncached(category?: string) {
     // published + isFeatured; category → yalnız həmin rubrika (navbar hero).
-    const articles = await this.prisma.article.findMany({
-      where: {
-        status: ArticleStatus.published,
-        isFeatured: true,
-        ...(category ? { categorySlug: category } : {}),
-      },
-      orderBy: [{ featuredOrder: "asc" }, { publishedAt: "desc" }],
-      take: 10,
+    const articles = await queryPublishedListRows(this.prisma, {
+      where: category
+        ? Prisma.sql`a.is_featured = true AND a.category_slug = ${category}`
+        : Prisma.sql`a.is_featured = true`,
+      orderBy: Prisma.sql`a.featured_order ASC, a.published_at DESC`,
+      limit: 10,
     });
 
     return articles.map(toArticleListItem);
@@ -155,31 +156,29 @@ export class ArticlesService {
   private async getRelatedUncached(slug: string, limit = 6) {
     const current = await this.prisma.article.findFirst({
       where: { slug, status: ArticleStatus.published },
+      select: { id: true, categorySlug: true },
     });
 
     if (!current) {
       throw new NotFoundException("Article not found");
     }
 
-    const candidates = await this.prisma.article.findMany({
-      where: {
-        status: ArticleStatus.published,
-        id: { not: current.id },
-      },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-      take: 50,
+    const sameCategory = await queryPublishedListRows(this.prisma, {
+      where: Prisma.sql`a.id <> ${current.id} AND a.category_slug = ${current.categorySlug}`,
+      orderBy: LATEST_FIRST,
+      limit,
     });
 
-    const sameCategory = candidates.filter(
-      (a) => a.categorySlug === current.categorySlug,
-    );
-    const otherCategories = candidates.filter(
-      (a) => a.categorySlug !== current.categorySlug,
-    );
+    const otherCategories =
+      sameCategory.length < limit
+        ? await queryPublishedListRows(this.prisma, {
+            where: Prisma.sql`a.id <> ${current.id} AND a.category_slug <> ${current.categorySlug}`,
+            orderBy: LATEST_FIRST,
+            limit: limit - sameCategory.length,
+          })
+        : [];
 
-    const ordered = [...sameCategory, ...otherCategories].slice(0, limit);
-
-    return ordered.map(toArticleListItem);
+    return [...sameCategory, ...otherCategories].map(toArticleListItem);
   }
 
   async incrementViews(
@@ -394,7 +393,7 @@ export class ArticlesService {
               : {}),
             ...(dto.coverImageUrl !== undefined
               ? {
-                  coverImageUrl: normalizeStoredMediaUrl(dto.coverImageUrl),
+                  coverImageUrl: normalizeStoredMediaUrl(dto.coverImageUrl) ?? null,
                 }
               : {}),
             ...(contentUpdate !== undefined ? { content: contentUpdate } : {}),
