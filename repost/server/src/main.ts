@@ -7,6 +7,14 @@ import compression from "compression";
 import { join } from "path";
 import { AppModule } from "./app.module";
 
+const PRODUCTION_ORIGINS = [
+  "https://repost.az",
+  "https://www.repost.az",
+  "https://admin.repost.az",
+  "https://repost-az.vercel.app",
+  "https://repost-az-admin.vercel.app",
+];
+
 function assertRequiredEnv() {
   const missing = ["DATABASE_URL", "JWT_SECRET"].filter((key) => !process.env[key]?.trim());
   if (missing.length > 0) {
@@ -28,11 +36,15 @@ async function bootstrap() {
   // Render proxy arxasında req.ip real oxucu IP-si olsun; hop sayı saxta X-Forwarded-For-un qarşısını alır
   app.set("trust proxy", Number(config.get<string>("TRUST_PROXY_HOPS", "1")));
   const port = Number(process.env.PORT) || config.get<number>("PORT", 3000);
-  const corsOrigins = config
-    .get<string>("CORS_ORIGINS", "http://localhost:5173")
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+  // Sayt və admin API-yə birbaşa müraciət edir: canlı domenlər Render panelindəki CORS_ORIGINS-dən asılı olmasın
+  const corsOrigins = [
+    ...PRODUCTION_ORIGINS,
+    ...config
+      .get<string>("CORS_ORIGINS", "http://localhost:5173")
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  ];
 
   app.enableCors({ origin: corsOrigins, credentials: true });
   app.setGlobalPrefix("api/v1", {
