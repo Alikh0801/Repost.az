@@ -114,6 +114,10 @@
   border-top: 1px solid var(--sidebar-border);
 }
 
+.site-sidebar__footer .total-views {
+  margin-bottom: 0.3rem;
+}
+
 .site-sidebar__footer-copy {
   margin: 0;
   font-family: var(--font-sans);

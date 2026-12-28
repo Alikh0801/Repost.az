@@ -14,6 +14,7 @@ export const ru: AppMessages = {
   },
   footer: {
     ariaFooter: "Нижний колонтитул",
+    totalViews: "Всего просмотров",
     rightsLine: "Все права защищены.",
     citationLine: "При использовании материалов ссылка на источник обязательна.",
   },
@@ -32,7 +33,6 @@ export const ru: AppMessages = {
   },
   news: {
     today: "Сегодня",
-    views: "просмотров",
     latestSectionTitle: "Последние новости",
     paginationPrev: "Назад",
     paginationNext: "Далее",

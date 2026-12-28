@@ -14,6 +14,7 @@ export const az: AppMessages = {
   },
   footer: {
     ariaFooter: "Altbənd məlumatları",
+    totalViews: "Ümumi oxunuş",
     rightsLine: "Bütün hüquqlar qorunur.",
     citationLine: "Məlumatdan istifadə zamanı mənbəyə istinad mütləqdir.",
   },
@@ -32,7 +33,6 @@ export const az: AppMessages = {
   },
   news: {
     today: "Bugün",
-    views: "oxunuş",
     latestSectionTitle: "Ən son xəbərlər",
     paginationPrev: "Əvvəl",
     paginationNext: "Növbəti",

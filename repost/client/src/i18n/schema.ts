@@ -13,6 +13,7 @@ export type AppMessages = {
   };
   footer: {
     ariaFooter: string;
+    totalViews: string;
     rightsLine: string;
     citationLine: string;
   };
@@ -31,7 +32,6 @@ export type AppMessages = {
   };
   news: {
     today: string;
-    views: string;
     latestSectionTitle: string;
     paginationPrev: string;
     paginationNext: string;

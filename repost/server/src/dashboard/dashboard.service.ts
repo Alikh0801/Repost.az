@@ -4,7 +4,10 @@ import {
   bakuCalendarDay,
   bakuDayStartInstant,
 } from "../common/baku-time";
+import { TtlCache } from "../common/ttl-cache";
 import { PrismaService } from "../prisma/prisma.service";
+
+const TOTAL_VIEWS_KEY = "total-views";
 
 const DAY_LABELS = ["B.e", "Ç.a", "Çər", "C.a", "Cüm", "Şnb", "Baz"] as const;
 
@@ -19,7 +22,26 @@ function formatViews(value: number): number {
 
 @Injectable()
 export class DashboardService {
+  private readonly totalViewsCache = new TtlCache<number>(60_000);
+
   constructor(private readonly prisma: PrismaService) {}
+
+  /** Saytda göstərilən ümumi oxunuş: admin paneldəki "Ümumi baxış" ilə eyni say. */
+  async getPublicTotalViews() {
+    const cached = this.totalViewsCache.get(TOTAL_VIEWS_KEY);
+    if (cached !== undefined) return cached;
+
+    const totalViews = await this.sumViews();
+    this.totalViewsCache.set(TOTAL_VIEWS_KEY, totalViews);
+    return totalViews;
+  }
+
+  private async sumViews() {
+    const { _sum } = await this.prisma.article.aggregate({
+      _sum: { viewCount: true },
+    });
+    return _sum.viewCount ?? 0;
+  }
 
   async getStats() {
     const now = new Date();
@@ -30,7 +52,7 @@ export class DashboardService {
 
     const [
       totalArticles,
-      totalViewsAgg,
+      totalViews,
       todayStat,
       yesterdayStat,
       thisWeekArticles,
@@ -38,7 +60,7 @@ export class DashboardService {
       dailyStats,
     ] = await Promise.all([
       this.prisma.article.count({ where: { status: "published" } }),
-      this.prisma.article.aggregate({ _sum: { viewCount: true } }),
+      this.sumViews(),
       this.prisma.dailyViewStat.findUnique({ where: { date: today } }),
       this.prisma.dailyViewStat.findUnique({ where: { date: yesterday } }),
       this.prisma.article.count({
@@ -83,7 +105,7 @@ export class DashboardService {
 
     return {
       totalArticles,
-      totalViews: totalViewsAgg._sum.viewCount ?? 0,
+      totalViews,
       todayViews,
       totalArticlesChangePct: pctChange(thisWeekArticles, lastWeekArticles),
       todayViewsChangePct: pctChange(todayViews, yesterdayViews),
@@ -93,7 +115,7 @@ export class DashboardService {
         lastWeek: lastWeekViews,
       },
       formatted: {
-        totalViews: formatViews(totalViewsAgg._sum.viewCount ?? 0),
+        totalViews: formatViews(totalViews),
         todayViews: formatViews(todayViews),
       },
     };

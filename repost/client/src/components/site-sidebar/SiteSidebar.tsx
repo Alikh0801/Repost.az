@@ -2,7 +2,12 @@ import { Link } from "react-router-dom";
 import { useI18n } from "../../i18n";
 import { useSocialLinks } from "../../shared/hooks/use-social-links";
 import { useTheme } from "../../theme";
+import { TotalViews } from "../total-views/TotalViews";
 import "./site-sidebar.css";
+
+type SiteSidebarProps = {
+  totalViews: number | undefined;
+};
 
 function InstagramIcon() {
   return (
@@ -104,7 +109,7 @@ function FlagRuIcon({ className }: { className?: string }) {
   );
 }
 
-export function SiteSidebar() {
+export function SiteSidebar({ totalViews }: SiteSidebarProps) {
   const { locale, setLocale, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const { links: socialLinks } = useSocialLinks();
@@ -248,6 +253,7 @@ export function SiteSidebar() {
         className="site-sidebar__footer site-sidebar__block site-sidebar__block--grow"
         aria-label={t("footer.ariaFooter")}
       >
+        <TotalViews count={totalViews} />
         <p className="site-sidebar__footer-copy">
           © {new Date().getFullYear()} Repost.az
         </p>

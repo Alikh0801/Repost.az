@@ -12,6 +12,11 @@
     text-align: center;
   }
 
+  .site-footer .total-views {
+    justify-content: center;
+    margin-bottom: 0.6rem;
+  }
+
   .site-footer__copy {
     margin: 0 0 0.35rem;
     font-family: var(--font-sans);

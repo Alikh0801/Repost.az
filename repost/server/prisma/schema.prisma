@@ -72,7 +72,7 @@ model Article {
   coverImageUrl String?        @map("cover_image_url")
   publishedAt   DateTime?      @map("published_at")
   viewCount     Int            @default(0) @map("view_count")
-  /// Admin paneldən əl ilə əlavə olunan oxunuş; saytda viewCount + bonusViews göstərilir
+  /// Admin paneldən əl ilə əlavə olunan oxunuş; yalnız admin paneldə görünür
   bonusViews    Int            @default(0) @map("bonus_views")
   content       Json
   createdById   String?        @map("created_by_id")

@@ -1,11 +1,8 @@
-import type { AppLocale } from "../../i18n/types";
+// Minliklər boşluqla ayrılır (45 000). Brauzerlər "az" üçün "45,000" verir, bu isə kəsr ədəd kimi oxunur.
+const numberFormat = new Intl.NumberFormat("ru-RU");
 
-/** Say yoxdursa (məs. köhnə API cavabı) boş sətir: komponent sayğacı göstərmir. */
-export function formatViewCount(
-  count: number | undefined,
-  locale: AppLocale,
-): string {
+/** Say yoxdursa (yüklənir və ya API cavab vermir) boş sətir: komponent sayğacı göstərmir. */
+export function formatViewCount(count: number | undefined): string {
   if (typeof count !== "number" || !Number.isFinite(count)) return "";
-  const localeTag = locale === "ru" ? "ru-RU" : "az-Latn-AZ";
-  return new Intl.NumberFormat(localeTag).format(count);
+  return numberFormat.format(count);
 }
