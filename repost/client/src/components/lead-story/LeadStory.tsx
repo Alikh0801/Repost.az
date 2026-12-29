@@ -28,25 +28,27 @@ export function LeadStory({ article }: LeadStoryProps) {
           fetchPriority="high"
         />
       </Link>
-      <p className="lead-story__meta">
-        <Link
-          className="lead-story__category"
-          to={categoryHomePath(article.category)}
-        >
-          {categoryLabel(article.category)}
-        </Link>
-        <time dateTime={article.publishedAt}>
-          {formatNewsPublished(article.publishedAt, locale, t("news.today"), now)}
-        </time>
-      </p>
-      <h2 className="lead-story__title">
-        <Link className="text-link" to={path}>
-          {article.title}
-        </Link>
-      </h2>
-      {article.summary ? (
-        <p className="lead-story__summary">{article.summary}</p>
-      ) : null}
+      <div className="lead-story__body">
+        <p className="lead-story__meta">
+          <Link
+            className="lead-story__category"
+            to={categoryHomePath(article.category)}
+          >
+            {categoryLabel(article.category)}
+          </Link>
+          <time dateTime={article.publishedAt}>
+            {formatNewsPublished(article.publishedAt, locale, t("news.today"), now)}
+          </time>
+        </p>
+        <h2 className="lead-story__title">
+          <Link className="text-link" to={path}>
+            {article.title}
+          </Link>
+        </h2>
+        {article.summary ? (
+          <p className="lead-story__summary">{article.summary}</p>
+        ) : null}
+      </div>
     </article>
   );
 }

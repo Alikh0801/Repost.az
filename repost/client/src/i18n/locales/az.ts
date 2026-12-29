@@ -26,6 +26,7 @@ export const az: AppMessages = {
   news: {
     today: "Bu gün",
     latestTitle: "Son xəbərlər",
+    homeGridTitle: "Ən son xəbərlər",
     allTitle: "Bütün xəbərlər",
     sectionAll: "Hamısı",
     paginationPrev: "Əvvəl",

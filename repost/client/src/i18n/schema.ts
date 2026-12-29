@@ -25,6 +25,7 @@ export type AppMessages = {
   news: {
     today: string;
     latestTitle: string;
+    homeGridTitle: string;
     allTitle: string;
     sectionAll: string;
     paginationPrev: string;

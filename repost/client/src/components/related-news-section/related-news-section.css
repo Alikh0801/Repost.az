@@ -15,7 +15,7 @@
 .related-news-section__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem 1.75rem;
+  gap: 1.15rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -35,6 +35,6 @@
 @media (max-width: 640px) {
   .related-news-section__list {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.65rem;
   }
 }

@@ -26,6 +26,7 @@ export const ru: AppMessages = {
   news: {
     today: "Сегодня",
     latestTitle: "Последние новости",
+    homeGridTitle: "Последние новости",
     allTitle: "Все новости",
     sectionAll: "Все",
     paginationPrev: "Назад",

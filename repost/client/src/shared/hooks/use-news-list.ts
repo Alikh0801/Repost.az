@@ -7,10 +7,14 @@ import type { CategoryNewsItem } from "../types/category-news-item";
 import { useApiResource } from "./use-api-resource";
 
 /** Səhifələmə olmadan qısa siyahı: son xəbərlər və ya bir rubrikanın son xəbərləri. */
-export function useNewsList(limit: number, category?: CatalogId) {
+export function useNewsList(
+  limit: number,
+  category?: CatalogId,
+  enabled = true,
+) {
   const { locale } = useI18n();
   const { data, loading, error } = useApiResource(
-    JSON.stringify([limit, category ?? null]),
+    enabled ? JSON.stringify([limit, category ?? null]) : null,
     () => fetchRecentNews(limit, category),
   );
 

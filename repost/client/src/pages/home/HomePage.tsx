@@ -2,13 +2,17 @@ import { useEffect, useMemo, useRef } from "react";
 import { useCatalog } from "../../app/context/use-catalog";
 import { AdBanner } from "../../components/ad-banner/AdBanner";
 import { CategoryNewsGrid } from "../../components/category-news-grid/CategoryNewsGrid";
+import { NewsFeedGrid } from "../../components/category-news-grid/NewsFeedGrid";
 import { HomeSection } from "../../components/home-section/HomeSection";
-import { LatestList } from "../../components/latest-list/LatestList";
 import { LeadStory } from "../../components/lead-story/LeadStory";
 import { PageContainer } from "../../components/page-container/PageContainer";
 import { SiteNavbar } from "../../components/site-navbar/SiteNavbar";
 import { useI18n } from "../../i18n";
 import { useHeroNews } from "../../shared/hooks/use-hero-news";
+import {
+  NEWS_FEED_PAGE_SIZE,
+  useNewsFeed,
+} from "../../shared/hooks/use-news-feed";
 import { useNewsList } from "../../shared/hooks/use-news-list";
 import { PageMeta } from "../../shared/seo/PageMeta";
 import { HOME_VIEW_ID } from "../../shared/types/catalog";
@@ -16,61 +20,55 @@ import "./home-page.css";
 
 /** Ana səhifədə ayrıca blok kimi göstərilən rubrikalar (sıra ilə). */
 const HOME_SECTIONS = ["economy", "society", "sports"] as const;
-const LATEST_COUNT = 7;
 
 function HomeFront() {
   const { t } = useI18n();
   const hero = useHeroNews(HOME_VIEW_ID);
-  const latest = useNewsList(LATEST_COUNT + 1);
+  const feed = useNewsFeed(HOME_VIEW_ID);
 
-  const loading = hero.loading || latest.loading;
   // Əsas xəbəri admin "Hero" ilə seçir; seçilməyibsə ən son xəbər
-  const lead = hero.items[0] ?? latest.articles[0];
+  const needsFallback = !hero.loading && hero.items.length === 0;
+  const fallback = useNewsList(1, undefined, needsFallback);
+  const lead = hero.items[0] ?? fallback.articles[0];
 
-  const latestArticles = useMemo(
-    () =>
-      latest.articles
-        .filter((article) => article.id !== lead?.id)
-        .slice(0, LATEST_COUNT),
-    [latest.articles, lead?.id],
+  // Əsas xəbər bəlli olana qədər gözlə: kartlarda görünüb sonra yox olmasın
+  const loading = feed.loading || hero.loading || fallback.loading;
+  const cards = useMemo(
+    () => feed.articles.filter((article) => article.id !== lead?.id),
+    [feed.articles, lead?.id],
   );
   const shownIds = useMemo(
     () =>
       new Set([
         ...(lead ? [lead.id] : []),
-        ...latestArticles.map((article) => article.id),
+        ...feed.articles.map((article) => article.id),
       ]),
-    [lead, latestArticles],
+    [lead, feed.articles],
   );
-
-  if (loading) {
-    return <p className="home-page__status">{t("common.loading")}</p>;
-  }
-
-  if (!lead) {
-    return (
-      <p className="home-page__status">
-        {latest.error ? t("common.error") : t("common.emptyHome")}
-      </p>
-    );
-  }
 
   return (
     <>
-      <div className="home-page__top">
-        <LeadStory article={lead} />
-        <LatestList articles={latestArticles} />
+      {lead ? <LeadStory article={lead} /> : null}
+      <div className="home-page__latest">
+        <NewsFeedGrid
+          feed={{ ...feed, articles: cards, loading }}
+          title={t("news.homeGridTitle")}
+          emptyText={t("common.emptyHome")}
+          heading="h2"
+        />
       </div>
-      <div className="home-page__sections">
-        {HOME_SECTIONS.map((category) => (
-          <HomeSection
-            key={category}
-            category={category}
-            shownIds={shownIds}
-            shownMax={LATEST_COUNT + 1}
-          />
-        ))}
-      </div>
+      {!loading && feed.page === 1 ? (
+        <div className="home-page__sections">
+          {HOME_SECTIONS.map((category) => (
+            <HomeSection
+              key={category}
+              category={category}
+              shownIds={shownIds}
+              shownMax={NEWS_FEED_PAGE_SIZE + 1}
+            />
+          ))}
+        </div>
+      ) : null}
     </>
   );
 }

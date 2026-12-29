@@ -4,15 +4,12 @@
   padding-block: 1.25rem 2.5rem;
 }
 
-.home-page__status {
-  margin: 0;
-  color: var(--main-text-muted);
+.home-page__latest {
+  margin-top: 1.75rem;
 }
 
-.home-page__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(17rem, 1fr);
-  gap: 2.25rem;
+.home-page__latest .section-heading {
+  font-size: 1.35rem;
 }
 
 .home-page__sections {
@@ -22,19 +19,9 @@
   margin-top: 2.25rem;
 }
 
-@media (max-width: 1099px) {
-  .home-page__top {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 899px) {
   .home-page {
     padding-top: 0.75rem;
-  }
-
-  .home-page__top {
-    gap: 1.6rem;
   }
 }
 

@@ -17,7 +17,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 0.6rem;
-  margin: 1rem 0 0;
+  margin: 0;
   font-size: 0.9rem;
   color: var(--main-text-muted);
 }
@@ -33,9 +33,9 @@
 }
 
 .lead-story__title {
-  margin: 0.35rem 0 0.55rem;
+  margin: 0.45rem 0 0.75rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 1rem + 1.9vw, 2.45rem);
+  font-size: clamp(1.55rem, 1.1rem + 1.35vw, 2.3rem);
   font-weight: 700;
   line-height: 1.12;
   text-wrap: balance;
@@ -50,6 +50,16 @@
   color: var(--main-text-muted);
 }
 
+/* Masaüstü: şəkil solda, mətn sağda */
+@media (min-width: 900px) {
+  .lead-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
 @media (max-width: 899px) {
   /* Telefonda şəkil ekranın kənarına qədər */
   .lead-story__media {
@@ -57,7 +67,7 @@
     border-radius: 0;
   }
 
-  .lead-story__meta {
+  .lead-story__body {
     margin-top: 0.75rem;
   }
 }
