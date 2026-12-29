@@ -1,7 +1,6 @@
 .view-stats {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 0.4rem;
+  display: inline-grid;
+  gap: 0.3rem;
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
@@ -9,23 +8,21 @@
   text-align: left;
 }
 
-.view-stats__icon {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-  color: var(--accent);
-}
-
-.view-stats__rows {
-  display: grid;
-  gap: 0.25rem;
-}
-
 .view-stats__row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   margin: 0;
 }
 
 .view-stats__row strong {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.view-stats__icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--accent);
 }

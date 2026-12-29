@@ -8,6 +8,24 @@ type ViewStatsProps = {
   views: SiteViews | undefined;
 };
 
+function EyeIcon() {
+  return (
+    <svg
+      className="view-stats__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
 /** Saytın baxış sayları — admin paneldəki "Ümumi baxış" və "Bu gün baxış" ilə eyni rəqəmlər. */
 export function ViewStats({ views }: ViewStatsProps) {
   const { t } = useI18n();
@@ -17,29 +35,20 @@ export function ViewStats({ views }: ViewStatsProps) {
 
   return (
     <div className="view-stats">
-      <svg
-        className="view-stats__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-        <circle cx="12" cy="12" r="3" />
-      </svg>
-      <div className="view-stats__rows">
-        <p className="view-stats__row">
+      <p className="view-stats__row">
+        <EyeIcon />
+        <span>
           {t("footer.totalViews")}: <strong>{total}</strong>
-        </p>
-        {today ? (
-          <p className="view-stats__row">
+        </span>
+      </p>
+      {today ? (
+        <p className="view-stats__row">
+          <EyeIcon />
+          <span>
             {t("footer.todayViews")}: <strong>{today}</strong>
-          </p>
-        ) : null}
-      </div>
+          </span>
+        </p>
+      ) : null}
     </div>
   );
 }
