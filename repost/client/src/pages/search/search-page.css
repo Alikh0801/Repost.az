@@ -74,13 +74,13 @@
 }
 
 .search-page__error {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .search-page__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: var(--page-gap);
+  gap: 2rem 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -89,7 +89,7 @@
 @media (max-width: 640px) {
   .search-page__grid {
     grid-template-columns: 1fr;
-    gap: 0.65rem;
+    gap: 1rem;
   }
 }
 

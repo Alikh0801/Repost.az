@@ -10,9 +10,15 @@ import "./news-card.css";
 type NewsCardProps = {
   article: CategoryNewsItem;
   now: Date;
+  /** Rubrika səhifəsində hər kartda eyni ad təkrarlanmasın. */
+  showCategory?: boolean;
 };
 
-export function NewsCard({ article, now }: NewsCardProps) {
+export function NewsCard({
+  article,
+  now,
+  showCategory = true,
+}: NewsCardProps) {
   const { locale, t } = useI18n();
 
   const { categoryLabel } = useCatalog();
@@ -37,9 +43,6 @@ export function NewsCard({ article, now }: NewsCardProps) {
         tabIndex={-1}
         aria-hidden
       >
-        {categoryLabelText ? (
-          <span className="news-card__category-badge">{categoryLabelText}</span>
-        ) : null}
         <img
           className="news-card__image"
           src={article.imageUrl}
@@ -50,6 +53,9 @@ export function NewsCard({ article, now }: NewsCardProps) {
       </Link>
       <div className="news-card__body">
         <p className="news-card__meta">
+          {showCategory && categoryLabelText ? (
+            <span className="news-card__category">{categoryLabelText}</span>
+          ) : null}
           <time
             className="news-card__date"
             dateTime={article.publishedAt}

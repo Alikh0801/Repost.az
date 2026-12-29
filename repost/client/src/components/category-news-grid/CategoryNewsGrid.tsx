@@ -1,17 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useCatalog } from "../../app/context/use-catalog";
 import { useI18n } from "../../i18n";
 import { useNewsFeed } from "../../shared/hooks/use-news-feed";
+import { useNow } from "../../shared/hooks/use-now";
 import { HOME_VIEW_ID } from "../../shared/types/catalog";
 import { NewsCard } from "../news-card/NewsCard";
 import "./category-news-grid.css";
 
-const CLOCK_TICK_MS = 60_000;
-
 export function CategoryNewsGrid() {
   const { t } = useI18n();
   const { activeView, categoryLabel } = useCatalog();
-  const [now, setNow] = useState(() => new Date());
+  const now = useNow();
   const sectionRef = useRef<HTMLElement>(null);
   const skipScrollRef = useRef(true);
   const {
@@ -25,28 +24,15 @@ export function CategoryNewsGrid() {
   const isHome = activeView === HOME_VIEW_ID;
 
   useEffect(() => {
-    const tick = () => setNow(new Date());
-    const id = window.setInterval(tick, CLOCK_TICK_MS);
-    const onVisible = () => {
-      if (document.visibilityState === "visible") tick();
-    };
-    document.addEventListener("visibilitychange", onVisible);
-    return () => {
-      window.clearInterval(id);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, []);
-
-  useEffect(() => {
     if (skipScrollRef.current) {
       skipScrollRef.current = false;
       return;
     }
     sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [page, activeView]);
+  }, [page]);
 
   const sectionLabel = useMemo(() => {
-    if (isHome) return t("news.latestSectionTitle");
+    if (isHome) return t("news.allTitle");
     return categoryLabel(activeView);
   }, [activeView, categoryLabel, isHome, t]);
 
@@ -59,9 +45,9 @@ export function CategoryNewsGrid() {
       className="category-news-grid"
       aria-labelledby="category-news-grid-heading"
     >
-      <h2 id="category-news-grid-heading" className="category-news-grid__heading">
+      <h1 id="category-news-grid-heading" className="section-heading">
         {sectionLabel}
-      </h2>
+      </h1>
 
       {loading ? (
         <p className="category-news-grid__status">{t("common.loading")}</p>
@@ -83,7 +69,7 @@ export function CategoryNewsGrid() {
         <ul className="category-news-grid__list">
           {articles.map((article) => (
             <li key={article.id} className="category-news-grid__item">
-              <NewsCard article={article} now={now} />
+              <NewsCard article={article} now={now} showCategory={isHome} />
             </li>
           ))}
         </ul>

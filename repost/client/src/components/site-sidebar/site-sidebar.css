@@ -381,6 +381,11 @@
   color: var(--accent);
 }
 
+/* Masaüstündə axtarış yuxarı menyudadır */
+.site-sidebar__search {
+  display: none;
+}
+
 /* Mobil: üfüqi toolbar — navbarın üstündə */
 @media (max-width: 899px) {
   .site-sidebar {
@@ -429,7 +434,7 @@
 
   .site-sidebar__logo,
   .site-sidebar__logo-dot {
-    font-size: 1.2rem;
+    font-size: 1.45rem;
   }
 
   .site-sidebar__tagline,
@@ -444,10 +449,11 @@
   }
 
   .site-sidebar__theme-switch-track {
-    --theme-thumb: 1.75rem;
-    --theme-pad: 0;
-    --theme-track-w: 1.75rem;
-    background: color-mix(in srgb, var(--sidebar-text) 8%, transparent);
+    --theme-thumb: 2.25rem;
+    --theme-pad: 0rem;
+    --theme-track-w: 2.25rem;
+    border: 0;
+    background: none;
   }
 
   .site-sidebar__theme-switch-thumb {
@@ -455,6 +461,7 @@
     top: 0;
     left: 0;
     transform: none !important;
+    background: none;
     box-shadow: none;
   }
 
@@ -494,10 +501,27 @@
     margin-left: auto;
   }
 
+  /* Sosial linklər mobildə footerdədir */
   .site-sidebar__block--social {
-    margin-left: 0.25rem;
-    padding-left: 0.85rem;
-    border-left: 1px solid var(--sidebar-muted-border);
+    display: none;
+  }
+
+  .site-sidebar__search {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: inherit;
+  }
+
+  .site-sidebar__search svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .site-sidebar__search:focus-visible {
+    outline: 2px solid var(--accent-text);
+    border-radius: 0.35rem;
   }
 
   .site-sidebar__block {
@@ -524,22 +548,5 @@
   .site-sidebar__pill-flag {
     width: 1.15rem;
     height: 0.75rem;
-  }
-
-  .site-sidebar__social {
-    flex-direction: row;
-    width: auto;
-    gap: 0.3rem;
-  }
-
-  .site-sidebar__social-link {
-    width: auto;
-    padding: 0.35rem;
-    justify-content: center;
-  }
-
-  .site-sidebar__social-icon {
-    width: 1.15rem;
-    height: 1.15rem;
   }
 }

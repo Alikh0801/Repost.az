@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { useI18n } from "../../i18n";
+import type { SocialLinks } from "../../shared/api/settings";
 import type { SiteViews } from "../../shared/api/stats";
-import { useSocialLinks } from "../../shared/hooks/use-social-links";
 import { useTheme } from "../../theme";
 import { ViewStats } from "../view-stats/ViewStats";
 import "./site-sidebar.css";
 
 type SiteSidebarProps = {
   views: SiteViews | undefined;
+  socialLinks: SocialLinks;
 };
 
 function InstagramIcon() {
@@ -82,8 +83,24 @@ function MoonIcon({ className }: { className?: string }) {
     <svg className={className} viewBox="0 0 24 24" aria-hidden>
       <path
         fill="currentColor"
-        d="M21.64 13a9 9 0 0 1-11.65-11 7 7 0 1 0 11.65 11"
+        d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"
       />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      aria-hidden
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.5-3.5" />
     </svg>
   );
 }
@@ -110,10 +127,9 @@ function FlagRuIcon({ className }: { className?: string }) {
   );
 }
 
-export function SiteSidebar({ views }: SiteSidebarProps) {
+export function SiteSidebar({ views, socialLinks }: SiteSidebarProps) {
   const { locale, setLocale, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
-  const { links: socialLinks } = useSocialLinks();
   const isDark = theme === "dark";
 
   const hasSocialLinks =
@@ -168,6 +184,13 @@ export function SiteSidebar({ views }: SiteSidebarProps) {
       </header>
 
       <div className="site-sidebar__tools">
+      <Link
+        className="site-sidebar__search"
+        to="/search"
+        aria-label={t("search.navLabel")}
+      >
+        <SearchIcon />
+      </Link>
       <section className="site-sidebar__block site-sidebar__block--lang">
         <div
           className="site-sidebar__pills"
