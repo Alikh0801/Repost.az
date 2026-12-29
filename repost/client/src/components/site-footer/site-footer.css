@@ -12,22 +12,6 @@
     text-align: center;
   }
 
-  .site-footer__social {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 1.4rem;
-    margin-bottom: 0.7rem;
-  }
-
-  .site-footer__social a {
-    padding-block: 0.5rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: inherit;
-    text-decoration: none;
-  }
-
   .site-footer .view-stats {
     margin-bottom: 0.6rem;
   }

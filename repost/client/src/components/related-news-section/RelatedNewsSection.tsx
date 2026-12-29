@@ -24,7 +24,7 @@ export function RelatedNewsSection({
       className="related-news-section"
       aria-labelledby="related-news-section-heading"
     >
-      <h2 id="related-news-section-heading" className="section-heading">
+      <h2 id="related-news-section-heading" className="related-news-section__heading">
         {t("article.relatedTitle")}
       </h2>
       <p className="related-news-section__hint">{t("article.relatedHint")}</p>

@@ -18,16 +18,22 @@ export type AppMessages = {
     rightsLine: string;
     citationLine: string;
   };
+  hero: {
+    ariaRegion: string;
+    prevSlide: string;
+    nextSlide: string;
+    goToSlide: string;
+    slideList: string;
+    readMore: string;
+  };
   ad: {
     ariaLabel: string;
+    label: string;
     placeholder: string;
   };
   news: {
     today: string;
-    latestTitle: string;
-    homeGridTitle: string;
-    allTitle: string;
-    sectionAll: string;
+    latestSectionTitle: string;
     paginationPrev: string;
     paginationNext: string;
     paginationAria: string;

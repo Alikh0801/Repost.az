@@ -1,33 +1,103 @@
 .home-page {
   flex: 1;
   min-width: 0;
-  padding-block: 1.25rem 2.5rem;
+  max-width: 100%;
+  padding-block: var(--page-padding-y);
+  overflow-x: clip;
 }
 
-.home-page__latest {
-  margin-top: 1.75rem;
-}
-
-.home-page__latest .section-heading {
-  font-size: 1.35rem;
-}
-
-.home-page__sections {
+.home-page__layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.25rem;
-  margin-top: 2.25rem;
+  grid-template-columns: minmax(0, 1fr) var(--ad-rail-width);
+  grid-template-rows: auto auto;
+  gap: var(--page-gap);
+  align-items: start;
 }
 
-@media (max-width: 899px) {
-  .home-page {
-    padding-top: 0.75rem;
+@media (min-width: 1025px) {
+  .home-page__layout {
+    align-items: stretch;
+  }
+
+  .home-page__news,
+  .home-page__news-ad {
+    align-self: start;
   }
 }
 
-@media (max-width: 767px) {
-  .home-page__sections {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.9rem;
+.home-page__hero,
+.home-page__news {
+  min-width: 0;
+}
+
+.home-page__hero-ad,
+.home-page__news-ad {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Hero + yan reklam — eyni hündürlük */
+@media (min-width: 1025px) {
+  .home-page__hero,
+  .home-page__hero-ad {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--hero-slide-min-height);
+  }
+
+  .home-page__hero .hero-slider {
+    flex: 1;
+    min-height: var(--hero-slide-min-height);
+    height: 100%;
+  }
+
+  .home-page__hero-ad .ad-banner--hero-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: var(--hero-slide-min-height);
+  }
+}
+
+/* Xəbər reklamı — scroll zamanı yapışır */
+.home-page__news-ad {
+  position: sticky;
+  top: var(--site-header-sticky-top);
+  z-index: 15;
+  align-self: start;
+}
+
+.home-page__news {
+  margin-top: 0;
+}
+
+@media (max-width: 1024px) {
+  .home-page__layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-gap);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .home-page__hero {
+    width: 100%;
+    min-height: var(--hero-slide-min-height);
+  }
+
+  .home-page__hero .hero-slider {
+    min-height: var(--hero-slide-min-height);
+  }
+
+  .home-page__hero-ad,
+  .home-page__news-ad {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+
+  .home-page__news-ad {
+    position: static;
   }
 }

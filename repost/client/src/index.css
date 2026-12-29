@@ -12,11 +12,20 @@
   --sidebar-muted-border: rgb(255 255 255 / 0.18);
 
   --sidebar-width: 15.6rem;
+  --sidebar-width-mobile: 3.5rem;
   --site-header-sticky-top: 5.75rem;
 
-  --page-max-width: 84rem;
+  --page-max-width: 1980px;
   --page-padding-x: 0.980rem;
-  --article-max-width: 42rem;
+  --page-padding-y: 0.85rem;
+  --page-gap: 0.85rem;
+  --article-max-width: 48rem;
+  --article-image-max-height: clamp(25rem, 36vh, 22rem);
+  --ad-rail-width: clamp(10.5rem, 12vw, 18.75rem);
+  --hero-slide-min-height: clamp(22rem, 32vh, 28rem);
+  --hero-ad-height: clamp(13rem, min(32vh, 36vw), 28rem);
+  --news-ad-height: clamp(24rem, 62dvh, 46rem);
+  --news-ad-height-laptop: clamp(28rem, 72vh, 42rem);
 }
 
 /* Əsas məzmun — dark mode (default) */
@@ -65,36 +74,6 @@ body {
   font-variant-numeric: lining-nums;
 }
 
-/* Blok başlıqları: ana səhifə, xəbər siyahıları, oxşar xəbərlər */
-.section-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--accent);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.text-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.text-link:hover {
-  color: var(--accent-text);
-}
-
-.text-link:focus-visible {
-  outline: 2px solid var(--accent-text);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
 #root {
   min-height: 100dvh;
 }
@@ -104,6 +83,22 @@ body {
     --sidebar-width: 0;
     --mobile-top-bar-height: 3.35rem;
     --site-header-sticky-top: calc(var(--mobile-top-bar-height) + 0.15rem);
+    --hero-slide-min-height: clamp(14rem, 56vw, 19rem);
+    --hero-ad-height: clamp(7rem, 22vw, 10rem);
     --page-padding-x: 0.65rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --hero-slide-min-height: clamp(26rem, 40vh, 34rem);
+    --hero-ad-height: clamp(16rem, min(40vh, 38vw), 34rem);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --hero-slide-min-height: clamp(28rem, 44vh, 38rem);
+    --hero-ad-height: clamp(18rem, min(44vh, 40vw), 38rem);
   }
 }

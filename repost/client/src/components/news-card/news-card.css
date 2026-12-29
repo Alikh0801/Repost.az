@@ -104,6 +104,8 @@
 
 .news-card__title {
   margin: 0;
+  /* Bütün kartlarda eyni başlıq hündürlüyü (3 sətir) */
+  min-height: calc(3 * 1.25 * 1em);
 }
 
 .news-card__title-link {
@@ -122,11 +124,11 @@
 }
 
 .news-card__title-link:hover {
-  color: var(--accent-text);
+  color: var(--accent);
 }
 
 .news-card__title-link:focus-visible {
-  outline: 2px solid var(--accent-text);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -173,6 +175,10 @@
     gap: 0.35rem;
     min-width: 0;
     padding: 0.6rem 0.7rem;
+  }
+
+  .news-card__title {
+    min-height: 0;
   }
 
   .news-card__title-link {

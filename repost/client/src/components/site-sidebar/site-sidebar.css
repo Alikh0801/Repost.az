@@ -381,11 +381,6 @@
   color: var(--accent);
 }
 
-/* Masaüstündə axtarış yuxarı menyudadır */
-.site-sidebar__search {
-  display: none;
-}
-
 /* Mobil: üfüqi toolbar — navbarın üstündə */
 @media (max-width: 899px) {
   .site-sidebar {
@@ -434,7 +429,7 @@
 
   .site-sidebar__logo,
   .site-sidebar__logo-dot {
-    font-size: 1.45rem;
+    font-size: 1.2rem;
   }
 
   .site-sidebar__tagline,
@@ -449,19 +444,22 @@
   }
 
   .site-sidebar__theme-switch-track {
-    --theme-thumb: 2.25rem;
+    --theme-thumb: 1.75rem;
+    /* Vahidsiz 0 hündürlük calc()-ını etibarsız edirdi: düymə dairə olmurdu */
     --theme-pad: 0rem;
-    --theme-track-w: 2.25rem;
-    border: 0;
-    background: none;
+    --theme-track-w: 1.75rem;
+    background: color-mix(in srgb, var(--sidebar-text) 8%, transparent);
   }
 
   .site-sidebar__theme-switch-thumb {
     position: relative;
     top: 0;
     left: 0;
-    transform: none !important;
+    /* Haşiyənin içinə sığsın: əvvəl dairənin sağ kənarını örtürdü */
+    width: 100%;
+    height: 100%;
     background: none;
+    transform: none !important;
     box-shadow: none;
   }
 
@@ -501,27 +499,10 @@
     margin-left: auto;
   }
 
-  /* Sosial linklər mobildə footerdədir */
   .site-sidebar__block--social {
-    display: none;
-  }
-
-  .site-sidebar__search {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    color: inherit;
-  }
-
-  .site-sidebar__search svg {
-    width: 1.3rem;
-    height: 1.3rem;
-  }
-
-  .site-sidebar__search:focus-visible {
-    outline: 2px solid var(--accent-text);
-    border-radius: 0.35rem;
+    margin-left: 0.25rem;
+    padding-left: 0.85rem;
+    border-left: 1px solid var(--sidebar-muted-border);
   }
 
   .site-sidebar__block {
@@ -548,5 +529,22 @@
   .site-sidebar__pill-flag {
     width: 1.15rem;
     height: 0.75rem;
+  }
+
+  .site-sidebar__social {
+    flex-direction: row;
+    width: auto;
+    gap: 0.3rem;
+  }
+
+  .site-sidebar__social-link {
+    width: auto;
+    padding: 0.35rem;
+    justify-content: center;
+  }
+
+  .site-sidebar__social-icon {
+    width: 1.15rem;
+    height: 1.15rem;
   }
 }
