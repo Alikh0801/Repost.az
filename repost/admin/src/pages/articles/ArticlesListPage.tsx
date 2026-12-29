@@ -267,7 +267,7 @@ export function ArticlesListPage() {
                       Əlavə: {formatBakuScheduleLabel(article.createdAt)}
                     </span>
                   </td>
-                    <td>{article.isFeatured ? "Bəli" : "—"}</td>
+                    <td>{article.isFeatured ? "Bəli" : "-"}</td>
                     <td>
                       <ViewsCell
                         article={article}

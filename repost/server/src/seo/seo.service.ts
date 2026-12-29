@@ -1,13 +1,13 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { ArticleStatus } from "@prisma/client";
-import { parseArticleContent } from "../articles/article-content";
+import { parsePublicArticleContent } from "../articles/article-content";
 import { normalizeStoredMediaUrl } from "../common/media-url";
 import { PrismaService } from "../prisma/prisma.service";
 
 const SITE_NAME = "Repost.az";
 const DEFAULT_DESCRIPTION =
-  "Obyektiv, tərəfsiz və qərəzsiz xəbər portalı. Siyasət, iqtisadiyyat, idman, cəmiyyət və dünya xəbərləri — Repost.az.";
+  "Obyektiv, tərəfsiz və qərəzsiz xəbər portalı. Siyasət, iqtisadiyyat, idman, cəmiyyət və dünya xəbərləri - Repost.az.";
 
 type ShareMeta = {
   title: string;
@@ -100,7 +100,7 @@ ${body}
 
     if (!article) return null;
 
-    const { az } = parseArticleContent(article.content);
+    const { az } = parsePublicArticleContent(article.content);
     return renderShareHtml({
       title: `${az.title} | ${SITE_NAME}`,
       description: truncate(az.summary || DEFAULT_DESCRIPTION, 200),
@@ -114,7 +114,7 @@ ${body}
   buildDefaultShareHtml(): string {
     const siteUrl = this.getSiteUrl();
     return renderShareHtml({
-      title: `${SITE_NAME} — Obyektiv, tərəfsiz və qərəzsiz xəbər portalı`,
+      title: `${SITE_NAME} - Obyektiv, tərəfsiz və qərəzsiz xəbər portalı`,
       description: DEFAULT_DESCRIPTION,
       url: `${siteUrl}/`,
       imageUrl: `${siteUrl}/logo.jpg`,

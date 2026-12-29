@@ -5,6 +5,7 @@ import {
   type ArticleContent,
   contentToTranslations,
   parseArticleContent,
+  parsePublicArticleContent,
 } from "./article-content";
 import type { ArticleListRow } from "./article-list-query";
 
@@ -19,7 +20,7 @@ function localeSlice(content: ArticleContent, locale: AppLocale) {
 }
 
 export function toArticleListItem(article: ArticleListRow) {
-  const content = parseArticleContent(article.content);
+  const content = parsePublicArticleContent(article.content);
 
   return {
     id: article.id,
@@ -45,7 +46,7 @@ export function toArticleListItem(article: ArticleListRow) {
 }
 
 export function toArticleDetail(article: ArticleRow) {
-  const content = parseArticleContent(article.content);
+  const content = parsePublicArticleContent(article.content);
 
   return {
     id: article.id,

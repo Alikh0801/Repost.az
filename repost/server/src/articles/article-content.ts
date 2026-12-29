@@ -1,6 +1,7 @@
 import { BadRequestException } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
 import type { AppLocale } from "../common/locale";
+import { plainDashes, plainDashesInHtml } from "../common/plain-dashes";
 import type { ArticleTranslationDto } from "./dto/article-translation.dto";
 
 export type LocaleContent = {
@@ -120,6 +121,23 @@ export function parseArticleContent(raw: unknown): ArticleContent {
       summary: typeof row.summary === "string" ? row.summary : "",
       body: parseBody(row.body),
       imageAlt: typeof row.imageAlt === "string" ? row.imageAlt : "",
+    };
+  }
+
+  return content;
+}
+
+/** Oxucuya göstərilən məzmun: uzun tirələr sadələşdirilir. Bazada və adminə orijinal qalır. */
+export function parsePublicArticleContent(raw: unknown): ArticleContent {
+  const content = parseArticleContent(raw);
+
+  for (const locale of LOCALES) {
+    const { title, summary, body, imageAlt } = content[locale];
+    content[locale] = {
+      title: plainDashes(title).trim(),
+      summary: plainDashes(summary).trim(),
+      body: body.map(plainDashesInHtml),
+      imageAlt: plainDashes(imageAlt).trim(),
     };
   }
 
