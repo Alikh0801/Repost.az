@@ -15,6 +15,7 @@ export const ru: AppMessages = {
   footer: {
     ariaFooter: "Нижний колонтитул",
     totalViews: "Всего просмотров",
+    todayViews: "Сейчас",
     rightsLine: "Все права защищены.",
     citationLine: "При использовании материалов ссылка на источник обязательна.",
   },

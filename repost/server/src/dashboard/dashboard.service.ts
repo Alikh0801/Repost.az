@@ -7,7 +7,9 @@ import {
 import { TtlCache } from "../common/ttl-cache";
 import { PrismaService } from "../prisma/prisma.service";
 
-const TOTAL_VIEWS_KEY = "total-views";
+const PUBLIC_VIEWS_KEY = "public-views";
+
+type PublicViews = { totalViews: number; todayViews: number };
 
 const DAY_LABELS = ["B.e", "Ç.a", "Çər", "C.a", "Cüm", "Şnb", "Baz"] as const;
 
@@ -22,18 +24,22 @@ function formatViews(value: number): number {
 
 @Injectable()
 export class DashboardService {
-  private readonly totalViewsCache = new TtlCache<number>(60_000);
+  private readonly publicViewsCache = new TtlCache<PublicViews>(60_000);
 
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Saytda göstərilən ümumi oxunuş: admin paneldəki "Ümumi baxış" ilə eyni say. */
-  async getPublicTotalViews() {
-    const cached = this.totalViewsCache.get(TOTAL_VIEWS_KEY);
-    if (cached !== undefined) return cached;
+  /** Saytda göstərilən saylar: admin paneldəki "Ümumi baxış" və "Bu gün baxış" ilə eynidir. */
+  async getPublicViews(): Promise<PublicViews> {
+    const cached = this.publicViewsCache.get(PUBLIC_VIEWS_KEY);
+    if (cached) return cached;
 
-    const totalViews = await this.sumViews();
-    this.totalViewsCache.set(TOTAL_VIEWS_KEY, totalViews);
-    return totalViews;
+    const [totalViews, todayViews] = await Promise.all([
+      this.sumViews(),
+      this.viewsOnDay(bakuCalendarDay(new Date())),
+    ]);
+    const views = { totalViews, todayViews };
+    this.publicViewsCache.set(PUBLIC_VIEWS_KEY, views);
+    return views;
   }
 
   private async sumViews() {
@@ -41,6 +47,11 @@ export class DashboardService {
       _sum: { viewCount: true },
     });
     return _sum.viewCount ?? 0;
+  }
+
+  private async viewsOnDay(date: Date) {
+    const stat = await this.prisma.dailyViewStat.findUnique({ where: { date } });
+    return stat?.views ?? 0;
   }
 
   async getStats() {
@@ -53,16 +64,16 @@ export class DashboardService {
     const [
       totalArticles,
       totalViews,
-      todayStat,
-      yesterdayStat,
+      todayViews,
+      yesterdayViews,
       thisWeekArticles,
       lastWeekArticles,
       dailyStats,
     ] = await Promise.all([
       this.prisma.article.count({ where: { status: "published" } }),
       this.sumViews(),
-      this.prisma.dailyViewStat.findUnique({ where: { date: today } }),
-      this.prisma.dailyViewStat.findUnique({ where: { date: yesterday } }),
+      this.viewsOnDay(today),
+      this.viewsOnDay(yesterday),
       this.prisma.article.count({
         where: {
           status: "published",
@@ -99,9 +110,6 @@ export class DashboardService {
       thisWeekViews.push(statMap.get(thisDay.getTime()) ?? 0);
       lastWeekViews.push(statMap.get(lastDay.getTime()) ?? 0);
     }
-
-    const todayViews = todayStat?.views ?? 0;
-    const yesterdayViews = yesterdayStat?.views ?? 0;
 
     return {
       totalArticles,

@@ -1,5 +1,10 @@
 import { apiGet } from "./client";
 
-export function fetchTotalViews() {
-  return apiGet<{ totalViews: number }>("/stats/views");
+export type SiteViews = {
+  totalViews: number;
+  todayViews?: number;
+};
+
+export function fetchSiteViews() {
+  return apiGet<SiteViews>("/stats/views");
 }

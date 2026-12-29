@@ -14,6 +14,7 @@ export type AppMessages = {
   footer: {
     ariaFooter: string;
     totalViews: string;
+    todayViews: string;
     rightsLine: string;
     citationLine: string;
   };

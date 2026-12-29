@@ -1,22 +1,31 @@
-.total-views {
+.view-stats {
   display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2rem 0.4rem;
-  margin: 0;
+  align-items: flex-start;
+  gap: 0.4rem;
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
 }
 
-.total-views__icon {
+.view-stats__icon {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
   color: var(--accent);
 }
 
-.total-views__count {
+.view-stats__rows {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.view-stats__row {
+  margin: 0;
+}
+
+.view-stats__row strong {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

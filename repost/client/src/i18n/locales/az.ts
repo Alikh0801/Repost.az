@@ -15,6 +15,7 @@ export const az: AppMessages = {
   footer: {
     ariaFooter: "Altbənd məlumatları",
     totalViews: "Baxış sayı",
+    todayViews: "Hazırda",
     rightsLine: "Bütün hüquqlar qorunur.",
     citationLine: "Məlumatdan istifadə zamanı mənbəyə istinad mütləqdir.",
   },

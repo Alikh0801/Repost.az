@@ -13,8 +13,8 @@ export class StatsController {
 
   @Get("views")
   @HttpCache(60, 120)
-  async getTotalViews() {
-    return { totalViews: await this.dashboardService.getPublicTotalViews() };
+  getViews() {
+    return this.dashboardService.getPublicViews();
   }
 }
 

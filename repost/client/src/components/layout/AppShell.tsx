@@ -1,23 +1,22 @@
 import { Outlet } from "react-router-dom";
 import { CatalogProvider } from "../../app/context/catalog-context";
-import { fetchTotalViews } from "../../shared/api/stats";
+import { fetchSiteViews } from "../../shared/api/stats";
 import { useApiResource } from "../../shared/hooks/use-api-resource";
 import { SiteFooter } from "../site-footer/SiteFooter";
 import { SiteSidebar } from "../site-sidebar/SiteSidebar";
 import "./app-shell.css";
 
 export function AppShell() {
-  // Sol panel (masaüstü) və footer (mobil) eyni sayı göstərir — bir sorğu kifayətdir
-  const { data } = useApiResource("total-views", fetchTotalViews);
-  const totalViews = data?.totalViews;
+  // Sol panel (masaüstü) və footer (mobil) eyni sayları göstərir — bir sorğu kifayətdir
+  const { data: views } = useApiResource("site-views", fetchSiteViews);
 
   return (
     <CatalogProvider>
       <div className="app-shell">
-        <SiteSidebar totalViews={totalViews} />
+        <SiteSidebar views={views} />
         <div className="app-shell__content">
           <Outlet />
-          <SiteFooter totalViews={totalViews} />
+          <SiteFooter views={views} />
         </div>
       </div>
     </CatalogProvider>
